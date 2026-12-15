@@ -9,48 +9,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#10231d;--panel:#18342b;--ink:#eef4ef;--dim:#a9bdb3;--go:#3ccf7a;--warn:#ffb020;--stop:#ff4d3d}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Barlow,system-ui,sans-serif;overflow:hidden}
 h1,h2,.big{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(30px,4vw,46px)}
-h2{font-size:24px;font-weight:600;margin-bottom:10px}
-main{max-width:1240px;margin:auto;display:grid;gap:16px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-.dim{color:var(--dim);font-size:15px}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.card{background:var(--panel);border-radius:18px;padding:20px}
-.signal{display:flex;gap:18px;align-items:center}
-.dot{flex:none;width:92px;height:92px;border-radius:50%;background:#444}
-.big{font-size:clamp(44px,6vw,68px)}
+h1{font-size:30px}
+h2{font-size:19px;font-weight:600;margin-bottom:6px}
+h3{font-size:14px;font-weight:600;margin:6px 0 2px;color:var(--dim)}
+.dim{color:var(--dim);font-size:13px}
+main{height:100dvh;display:grid;gap:10px;padding:10px max(10px,env(safe-area-inset-left));
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);
+  grid-template-areas:"head head head" "hold hold hold" "a b c"}
+header{grid-area:head;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col{display:flex;flex-direction:column;gap:10px}
+#colA{grid-area:a}#colB{grid-area:b}#colC{grid-area:c}
+.card{background:var(--panel);border-radius:14px;padding:12px 14px}
+.grow{flex:1;display:flex;flex-direction:column}
+.signal{display:flex;gap:14px;align-items:center}
+.dot{flex:none;width:58px;height:58px;border-radius:50%;background:#444}
+.big{font-size:42px}
 .go{background:var(--go)}.warn{background:var(--warn)}.stop{background:var(--stop)}
 .t-go{color:var(--go)}.t-warn{color:var(--warn)}.t-stop{color:var(--stop)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.item{background:var(--panel);border-radius:14px;padding:12px 14px;border-left:8px solid #555}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{background:var(--panel);border-radius:12px;padding:7px 10px;border-left:6px solid #555;font-size:13px}
 .item.ok{border-color:var(--go)}.item.no{border-color:var(--stop)}
-.item b{display:block;font-size:20px}
-.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;position:relative}
-.bar{border-radius:6px 6px 0 0;position:relative}
-.bar span{position:absolute;top:-22px;width:100%;text-align:center;font-size:13px}
-.hrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;color:var(--dim);text-align:center;margin-top:6px}
-.line{position:absolute;left:0;right:0;border-top:2px dashed;font-size:13px;text-align:right}
-.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.wx .big{font-size:40px}
-.trails{columns:3 260px;column-gap:16px}
-.tr{display:flex;gap:10px;align-items:center;padding:6px 0;break-inside:avoid;border-bottom:1px solid #ffffff14}
-.tr i{flex:none;width:14px;height:14px;border-radius:50%}
-.tr .n{flex:none;width:2.2em;color:var(--dim);font-size:14px}
-.tr .g{margin-left:auto;font-size:13px;color:var(--dim);text-align:right}
-.tr.shut{color:var(--stop);font-weight:600}
-.hold{display:none;background:repeating-linear-gradient(-45deg,#d71f14 0 28px,#b8170e 28px 56px);color:#fff;border:6px solid #fff;border-radius:18px;padding:18px 20px;text-align:center}
-.hold .big{font-size:clamp(56px,9vw,110px);letter-spacing:.02em}
-.hold div:last-child{font-size:19px;font-weight:600}
-.chart{display:block;width:100%;height:170px;overflow:visible}
-.chart text{fill:var(--dim);font-size:13px}
+.item b{display:block;font-size:16px}
+.bars{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;position:relative;margin-top:18px}
+.bar{border-radius:4px 4px 0 0;position:relative}
+.bar span{position:absolute;top:-18px;width:100%;text-align:center;font-size:12px}
+.hrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--dim);text-align:center;margin-top:4px}
+.line{position:absolute;left:0;right:0;border-top:2px dashed;font-size:11px;text-align:right}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair .big{font-size:28px}
+#days .card{background:#ffffff0d;padding:8px 10px}
+#days h2{font-size:16px;margin-bottom:2px}
+.chart{display:block;width:100%;flex:1;min-height:60px;overflow:visible}
+.chart text{fill:var(--dim);font-size:11px}
 .chart .grid{stroke:#ffffff1a}
 .chart .now{stroke:var(--ink);stroke-dasharray:4 4}
-h3{font-size:16px;font-weight:600;margin:18px 0 6px;color:var(--dim)}
-#days .card{background:#ffffff0d}
-.err{background:#5a1d16;border-radius:12px;padding:12px;display:none}
+.trails{flex:1;columns:2;column-gap:12px;font-size:13px;overflow:hidden}
+.tr{display:flex;gap:6px;align-items:center;padding:2px 0;break-inside:avoid;border-bottom:1px solid #ffffff10;white-space:nowrap}
+.tr i{flex:none;width:9px;height:9px;border-radius:50%}
+.tr .n{flex:none;width:1.8em;color:var(--dim);font-size:11px}
+.tr span:nth-child(3){overflow:hidden;text-overflow:ellipsis}
+.tr .g{display:none}
+.tr.shut{color:var(--stop);font-weight:600}
+.tr.shut .g{display:inline;margin-left:auto;font-size:11px}
+.hold{grid-area:hold;display:none;background:repeating-linear-gradient(-45deg,#d71f14 0 24px,#b8170e 24px 48px);color:#fff;border:5px solid #fff;border-radius:14px;padding:6px 16px;text-align:center}
+.hold .big{font-size:64px}
+.hold div:last-child{font-size:16px;font-weight:600}
+.err{grid-area:hold;background:#5a1d16;border-radius:12px;padding:8px;display:none}
+.src{font-size:11px;color:var(--dim)}
+/* iPad portrait: two columns on top, trails across the bottom */
+@media (orientation:portrait){
+  main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1.3fr) minmax(0,1fr);
+    grid-template-areas:"head head" "hold hold" "a b" "c c"}
+  .trails{columns:3}
+}
+/* Phones: just scroll */
+@media (max-width:700px){
+  body{overflow:auto} main{height:auto;display:flex;flex-direction:column}
+  .chart{height:140px;flex:none} .bars{height:140px;flex:none} .trails{columns:1}
+}
 </style>
 </head>
 <body>
@@ -62,7 +82,7 @@ h3{font-size:16px;font-weight:600;margin:18px 0 6px;color:var(--dim)}
   <div class="err" id="err"></div>
   <div class="hold" id="hold" role="alert"><div class="big">WIND HOLD</div><div id="holdWhy">The park says the chairlift is on wind hold</div></div>
 
-  <section class="hero">
+  <div class="col" id="colA">
     <div class="card">
       <h2>Chairlift</h2>
       <div class="signal"><div class="dot" id="liftDot"></div>
@@ -73,43 +93,36 @@ h3{font-size:16px;font-weight:600;margin:18px 0 6px;color:var(--dim)}
       <div class="signal"><div class="dot" id="windDot"></div>
         <div><div class="big" id="windRisk">…</div><div id="windWhy" class="dim"></div></div></div>
     </div>
-  </section>
-
-  <section>
     <div class="list" id="items"></div>
-  </section>
+    <div class="card grow">
+      <h2>Gusts at top of lift, next 12 h (km/h)</h2>
+      <div class="bars" id="bars"></div>
+      <div class="hrs" id="hrs"></div>
+    </div>
+  </div>
 
-  <section class="card">
-    <h2>Gusts at the top of the lift, next 12 hours (km/h)</h2>
-    <div class="bars" id="bars"></div>
-    <div class="hrs" id="hrs"></div>
-  </section>
+  <div class="col" id="colB">
+    <div class="pair">
+      <div class="card"><h2>Top of lift now</h2><div class="big" id="topNow">…</div><div class="dim" id="topWind"></div></div>
+      <div class="card"><h2>Base now</h2><div class="big" id="baseNow">…</div><div class="dim" id="baseWind"></div></div>
+    </div>
+    <div class="card grow">
+      <div class="pair" id="days"></div>
+      <h3>Temperature (°C)</h3>
+      <svg class="chart" id="tempChart" role="img" aria-label="Hourly temperature, today and tomorrow"></svg>
+      <h3>Chance of rain (%)</h3>
+      <svg class="chart" id="rainChart" role="img" aria-label="Hourly chance of rain, today and tomorrow"></svg>
+    </div>
+  </div>
 
-  <section class="wx">
-    <div class="card"><h2>Top of lift now</h2><div class="big" id="topNow">…</div><div class="dim" id="topWind"></div></div>
-    <div class="card"><h2>Base now</h2><div class="big" id="baseNow">…</div><div class="dim" id="baseWind"></div></div>
-  </section>
-
-  <section class="card">
-    <h2>Forecast today and tomorrow</h2>
-    <div class="wx" id="days"></div>
-    <h3>Temperature (°C)</h3>
-    <svg class="chart" id="tempChart" role="img" aria-label="Hourly temperature, today and tomorrow"></svg>
-    <h3>Chance of rain (%)</h3>
-    <svg class="chart" id="rainChart" role="img" aria-label="Hourly chance of rain, today and tomorrow"></svg>
-  </section>
-
-  <section class="card">
-    <h2>From the park</h2>
-    <div id="note" class="dim"></div>
-  </section>
-
-  <section class="card">
-    <h2 id="trailHead">Trails</h2>
-    <div class="trails" id="trails"></div>
-  </section>
-
-  <p class="dim">Park and trail status from christchurchadventurepark.com, checked about every 15 minutes. Weather and the today/tomorrow forecast come from Open-Meteo for the lift, not a live reading. Wind-hold limits are placeholders until we know the park's real criteria.</p>
+  <div class="col" id="colC">
+    <div class="card grow">
+      <h2 id="trailHead">Trails</h2>
+      <div class="trails" id="trails"></div>
+      <div class="src">Park status from christchurchadventurepark.com every 15 min. Weather: Open-Meteo forecast. Wind limits are placeholders.</div>
+    </div>
+  </div>
+  <div id="note" hidden></div>
 </main>
 
 <script>
@@ -169,7 +182,7 @@ async function loadPark(){
     const dot = document.createElement('i'); dot.className = t.open ? 'go' : 'stop';
     const n = document.createElement('span'); n.className = 'n'; n.textContent = t.number;
     const nm = document.createElement('span'); nm.textContent = t.name;
-    const g = document.createElement('span'); g.className = 'g'; g.textContent = t.open ? t.grade : t.status;
+    const g = document.createElement('span'); g.className = 'g'; g.textContent = t.open ? '' : t.status;
     d.append(dot, n, nm, g); box.append(d);
   }
   const mins = Math.round((Date.now() - new Date(p.checked)) / 60000);
@@ -297,6 +310,7 @@ function drawCharts(){
 }
 const chartObserver = new ResizeObserver(drawCharts);
 chartObserver.observe($('tempChart'));
+chartObserver.observe($('rainChart'));
 
 async function refresh(){
   $('err').style.display = 'none';
