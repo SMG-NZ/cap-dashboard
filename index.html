@@ -84,6 +84,8 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
     <div class="card"><h2>Base now</h2><div class="big" id="baseNow">…</div><div class="dim" id="baseWind"></div></div>
   </section>
 
+  <section class="wx" id="days"></section>
+
   <section class="card">
     <h2>From the park</h2>
     <div id="note" class="dim"></div>
@@ -94,7 +96,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
     <div class="trails" id="trails"></div>
   </section>
 
-  <p class="dim">Park and trail status from christchurchadventurepark.com, checked about every 15 minutes. Weather is an Open-Meteo forecast for the lift, not a live reading. Wind-hold limits are placeholders until we know the park's real criteria.</p>
+  <p class="dim">Park and trail status from christchurchadventurepark.com, checked about every 15 minutes. Weather and the today/tomorrow forecast come from Open-Meteo for the lift, not a live reading. Wind-hold limits are placeholders until we know the park's real criteria.</p>
 </main>
 
 <script>
@@ -165,7 +167,8 @@ async function loadWeather(){
   const q = new URLSearchParams({
     latitude:`${BASE.lat},${TOP.lat}`, longitude:`${BASE.lon},${TOP.lon}`, elevation:`${BASE.elev},${TOP.elev}`,
     current:'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code',
-    hourly:'wind_gusts_10m', forecast_hours:'12', timezone:'Pacific/Auckland'
+    hourly:'wind_gusts_10m', forecast_hours:'12', forecast_days:'2',
+    daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max', timezone:'Pacific/Auckland'
   });
   const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
   if(!r.ok) throw new Error('weather forecast unavailable');
@@ -176,6 +179,19 @@ async function loadWeather(){
     $(k+'Now').textContent = `${Math.round(c.temperature_2m)}° ${WX[c.weather_code] || ''}`;
     $(k+'Wind').textContent = `Wind ${Math.round(c.wind_speed_10m)} km/h ${compass(c.wind_direction_10m)}, gusting ${Math.round(c.wind_gusts_10m)}`;
   }
+
+  // Today and tomorrow at the lift base
+  const dy = base.daily, days = $('days'); days.textContent = '';
+  dy.time.forEach((t, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    const h = document.createElement('h2'); h.textContent = i === 0 ? 'Today' : 'Tomorrow';
+    const b = document.createElement('div'); b.className = 'big';
+    b.textContent = `${Math.round(dy.temperature_2m_max[i])}° / ${Math.round(dy.temperature_2m_min[i])}°`;
+    const w = document.createElement('div'); w.textContent = WX[dy.weather_code[i]] || '';
+    const r = document.createElement('div'); r.className = 'dim';
+    r.textContent = `Rain: ${dy.precipitation_probability_max[i] ?? '?'}% chance, ${dy.precipitation_sum[i]} mm`;
+    c.append(h, b, w, r); days.append(c);
+  });
 
   const gusts = top.hourly.wind_gusts_10m, times = top.hourly.time;
   const next6 = Math.max(top.current.wind_gusts_10m, ...gusts.slice(0,6));
