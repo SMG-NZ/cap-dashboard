@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Adventure Park today</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#10231d;--panel:#18342b;--ink:#eef4ef;--dim:#a9bdb3;--go:#3ccf7a;--warn:#ffb020;--stop:#ff4d3d}
 *{box-sizing:border-box;min-width:0;min-height:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Barlow,system-ui,sans-serif;overflow:hidden}
-h1,h2,.big{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:30px}
-h2{font-size:19px;font-weight:600;margin-bottom:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+h1,h2,.big{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:52px;width:auto}
+h2{font-size:16px;font-weight:600;margin-bottom:6px}
 h3{font-size:14px;font-weight:600;margin:6px 0 2px;color:var(--dim)}
 .dim{color:var(--dim);font-size:13px}
 main{height:100dvh;display:grid;gap:10px;padding:10px max(10px,env(safe-area-inset-left));
   grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);
   grid-template-areas:"head head head" "hold hold hold" "a b c"}
-header{grid-area:head;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+header{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .col{display:flex;flex-direction:column;gap:10px}
 #colA{grid-area:a}#colB{grid-area:b}#colC{grid-area:c}
 .card{background:var(--panel);border-radius:14px;padding:12px 14px}
 .grow{flex:1;display:flex;flex-direction:column}
 .signal{display:flex;gap:14px;align-items:center}
 .dot{flex:none;width:58px;height:58px;border-radius:50%;background:#444}
-.big{font-size:42px}
+.big{font-size:36px}
 .go{background:var(--go)}.warn{background:var(--warn)}.stop{background:var(--stop)}
 .t-go{color:var(--go)}.t-warn{color:var(--warn)}.t-stop{color:var(--stop)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -40,9 +40,9 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
 .hrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--dim);text-align:center;margin-top:4px}
 .line{position:absolute;left:0;right:0;border-top:2px dashed;font-size:11px;text-align:right}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pair .big{font-size:28px}
+.pair .big{font-size:24px}
 #days .card{background:#ffffff0d;padding:8px 10px}
-#days h2{font-size:16px;margin-bottom:2px}
+#days h2{font-size:14px;margin-bottom:2px}
 .chart{display:block;width:100%;flex:1;min-height:60px;overflow:visible}
 .chart text{fill:var(--dim);font-size:11px}
 .chart .grid{stroke:#ffffff1a}
@@ -56,7 +56,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
 .tr.shut{color:var(--stop);font-weight:600}
 .tr.shut .g{display:inline;margin-left:auto;font-size:11px}
 .hold{grid-area:hold;display:none;background:repeating-linear-gradient(-45deg,#d71f14 0 24px,#b8170e 24px 48px);color:#fff;border:5px solid #fff;border-radius:14px;padding:6px 16px;text-align:center}
-.hold .big{font-size:64px}
+.hold .big{font-size:56px;font-weight:800}
 .hold div:last-child{font-size:16px;font-weight:600}
 .err{grid-area:hold;background:#5a1d16;border-radius:12px;padding:8px;display:none}
 .report{flex:none;max-height:31%;display:flex;flex-direction:column}
@@ -80,7 +80,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
 <body>
 <main>
   <header>
-    <h1>Adventure Park today</h1>
+    <div class="brand"><img src="images/cap-logo.png" alt="Christchurch Adventure Park"><h1>Today</h1></div>
     <div class="dim" id="updated">Loading…</div>
   </header>
   <div class="err" id="err"></div>
