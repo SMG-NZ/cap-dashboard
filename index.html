@@ -41,6 +41,9 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 .tr .n{flex:none;width:2.2em;color:var(--dim);font-size:14px}
 .tr .g{margin-left:auto;font-size:13px;color:var(--dim);text-align:right}
 .tr.shut{color:var(--stop);font-weight:600}
+.hold{display:none;background:repeating-linear-gradient(-45deg,#d71f14 0 28px,#b8170e 28px 56px);color:#fff;border:6px solid #fff;border-radius:18px;padding:18px 20px;text-align:center}
+.hold .big{font-size:clamp(56px,9vw,110px);letter-spacing:.02em}
+.hold div:last-child{font-size:19px;font-weight:600}
 .err{background:#5a1d16;border-radius:12px;padding:12px;display:none}
 </style>
 </head>
@@ -51,6 +54,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
     <div class="dim" id="updated">Loading…</div>
   </header>
   <div class="err" id="err"></div>
+  <div class="hold" id="hold" role="alert"><div class="big">WIND HOLD</div><div id="holdWhy">The park says the chairlift is on wind hold</div></div>
 
   <section class="hero">
     <div class="card">
@@ -123,6 +127,12 @@ async function loadPark(){
     $('liftStatus').textContent = lift.status;
     $('liftDot').className = 'dot ' + (lift.ok ? 'go' : 'stop');
   }
+  // Wind-hold banner: shown when the park's lift status or today's notice mentions a wind hold
+  const liftText = lift ? lift.status : '';
+  const onHold = /hold/i.test(liftText)
+    || /wind[\s-]*hold/i.test((p.liftHours || '') + ' ' + (p.note || ''));
+  $('hold').style.display = onHold ? 'block' : 'none';
+  $('holdWhy').textContent = 'Park says: ' + (liftText && /hold/i.test(liftText) ? 'lift ' + liftText : (p.liftHours || 'chairlift on wind hold'));
   $('liftHours').textContent = [p.day, p.liftHours].filter(Boolean).join(' · ');
   $('note').textContent = p.note || '';
   const list = $('items'); list.textContent = '';
