@@ -47,8 +47,8 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
 .chart text{fill:var(--dim);font-size:11px}
 .chart .grid{stroke:#ffffff1a}
 .chart .now{stroke:var(--ink);stroke-dasharray:4 4}
-.trails{flex:1;columns:2;column-gap:12px;font-size:13px;overflow:hidden}
-.tr{display:flex;gap:6px;align-items:center;padding:2px 0;break-inside:avoid;border-bottom:1px solid #ffffff10;white-space:nowrap}
+.trails{flex:1;columns:2;column-gap:12px;font-size:12.5px;line-height:1.25;overflow:hidden}
+.tr{display:flex;gap:6px;align-items:center;padding:1px 0;break-inside:avoid;border-bottom:1px solid #ffffff10;white-space:nowrap}
 .tr i{flex:none;width:9px;height:9px;border-radius:50%}
 .tr .n{flex:none;width:1.8em;color:var(--dim);font-size:11px}
 .tr span:nth-child(3){overflow:hidden;text-overflow:ellipsis}
@@ -59,6 +59,8 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
 .hold .big{font-size:64px}
 .hold div:last-child{font-size:16px;font-weight:600}
 .err{grid-area:hold;background:#5a1d16;border-radius:12px;padding:8px;display:none}
+.report{flex:none;max-height:31%;display:flex;flex-direction:column}
+#note{font-size:13px;line-height:1.35;overflow:hidden;flex:1;margin-bottom:4px}
 .src{font-size:11px;color:var(--dim)}
 /* iPad portrait: two columns on top, trails across the bottom */
 @media (orientation:portrait){
@@ -66,6 +68,8 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
     grid-template-areas:"head head" "hold hold" "a b" "c c"}
   .trails{columns:3}
 }
+/* Smaller/older iPads in landscape */
+@media (max-height:790px) and (min-width:701px){.src{display:none}.tr{padding:0}.trails{font-size:12px;line-height:1.2}.report{max-height:27%}#note{font-size:12px}}
 /* Phones: just scroll */
 @media (max-width:700px){
   body{overflow:auto} main{height:auto;display:flex;flex-direction:column}
@@ -119,10 +123,13 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:bas
     <div class="card grow">
       <h2 id="trailHead">Trails</h2>
       <div class="trails" id="trails"></div>
+    </div>
+    <div class="card report">
+      <h2>Park report</h2>
+      <div id="note"></div>
       <div class="src">Park status from christchurchadventurepark.com every 15 min. Weather: Open-Meteo forecast. Wind limits are placeholders.</div>
     </div>
   </div>
-  <div id="note" hidden></div>
 </main>
 
 <script>
@@ -162,7 +169,10 @@ async function loadPark(){
   $('hold').style.display = onHold ? 'block' : 'none';
   $('holdWhy').textContent = 'Park says: ' + (liftText && /hold/i.test(liftText) ? 'lift ' + liftText : (p.liftHours || 'chairlift on wind hold'));
   $('liftHours').textContent = [p.day, p.liftHours].filter(Boolean).join(' · ');
-  $('note').textContent = p.note || '';
+  // Written report: the park's daily notice, without the lift-hours line repeated at its start
+  let note = p.note || '';
+  if(p.liftHours && note.startsWith(p.liftHours)) note = note.slice(p.liftHours.length).trim();
+  $('note').textContent = note || 'No written report from the park today.';
   const list = $('items'); list.textContent = '';
   const shown = p.items.filter(i => i !== lift && !HIDE.includes(i.name.toLowerCase()));
   if(p.fireDanger) shown.push({name:'Fire danger', status:p.fireDanger[0].toUpperCase()+p.fireDanger.slice(1), ok:/low|moderate/i.test(p.fireDanger)});
