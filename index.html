@@ -55,6 +55,9 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 .chart{display:block;width:100%;flex:1;min-height:60px;overflow:visible}
 .chart text{fill:var(--dim);font-size:11px}
 .chart .grid{stroke:#ffffff1a}
+.chart .shade{fill:#ffffff17}
+.chart text.shadeLabel{font-size:10px;fill:var(--dim)}
+.shade:not(rect){position:absolute;top:-40px;bottom:0;background:#ffffff14;border-radius:4px;font-size:10px;color:var(--dim);padding:0 3px;line-height:1.2;pointer-events:none}
 .chart .now{stroke:var(--ink);stroke-dasharray:4 4}
 .trails{flex:1;columns:2;column-gap:12px;font-size:12.5px;line-height:1.25;overflow:hidden}
 .tr{display:flex;gap:6px;align-items:center;padding:1px 0;break-inside:avoid;border-bottom:1px solid #ffffff10;white-space:nowrap}
@@ -162,10 +165,41 @@ const WX = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:
 
 function showError(msg){ const e=$('err'); e.textContent=msg; e.style.display='block'; }
 
+// ----- Lift opening hours, used to shade the graphs -----
+let park = null, gustTimes = [];
+const todayNZ = () => new Date().toLocaleDateString('sv-SE', {timeZone:'Pacific/Auckland'});
+function parseT(t){ const m = t.trim().match(/^(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)$/i); if(!m) return null;
+  let h = +m[1] % 12 + (m[3].toLowerCase() === 'pm' ? 12 : 0); return h + (m[2] ? +m[2] / 60 : 0); }
+function parseRange(str){ const m = (str || '').match(/(\d{1,2}(?:[.:]\d{2})?\s*[ap]m)\s*[-–to]+\s*(\d{1,2}(?:[.:]\d{2})?\s*[ap]m)/i);
+  if(!m) return null; const a = parseT(m[1]), b = parseT(m[2]); return a != null && b != null ? [a, b] : null; }
+// Opening hours for a date (YYYY-MM-DD): today's posted hours first, otherwise the standard weekday/weekend hours
+function openHours(date){
+  if(!park) return null;
+  if(date === todayNZ() && park.liftHours){
+    if(/closed/i.test(park.liftHours) && !/open/i.test(park.liftHours)) return null;
+    const r = parseRange(park.liftHours); if(r) return r;
+  }
+  const dow = new Date(date + 'T12:00:00').getDay(), sch = park.schedule || {};
+  return parseRange((dow === 0 || dow === 6) ? sch.weekends : sch.weekdays);
+}
+const isOpen = t => { const r = openHours(t.slice(0,10)), h = +t.slice(11,13); return !!r && h >= Math.floor(r[0]) && h < Math.ceil(r[1]); };
+function shadeGusts(){
+  const bars = $('bars'); bars.querySelectorAll('.shade').forEach(e => e.remove());
+  const n = gustTimes.length; let i = 0;
+  while(i < n){
+    if(!isOpen(gustTimes[i])){ i++; continue; }
+    let j = i; while(j + 1 < n && isOpen(gustTimes[j + 1])) j++;
+    const d = document.createElement('div'); d.className = 'shade';
+    d.style.left = (i / n * 100) + '%'; d.style.width = ((j - i + 1) / n * 100) + '%';
+    d.textContent = 'lift open'; bars.prepend(d); i = j + 1;
+  }
+}
+
 async function loadPark(){
   const r = await fetch('data/park.json?t=' + Date.now());
   if(!r.ok) throw new Error('park status file missing');
   const p = await r.json();
+  park = p;
   const lift = p.items.find(i => i.name.toLowerCase() === 'lift');
   if(lift){
     $('liftStatus').textContent = lift.status;
@@ -241,6 +275,7 @@ async function loadWeather(){
   await loadHourly();
 
   const gusts = top.hourly.wind_gusts_10m, times = top.hourly.time;
+  gustTimes = times;
   const next6 = Math.max(top.current.wind_gusts_10m, ...gusts.slice(0,6));
   const lv = level(next6);
   $('windDot').className = 'dot ' + lv;
@@ -301,6 +336,19 @@ function drawChart(svg, values, opts){
   const n = values.length, x = i => L + (W - L - R) * (i + 0.5) / n;
   const lo = opts.min ?? Math.floor(Math.min(...values) / 5) * 5, hi = opts.max ?? Math.ceil(Math.max(...values) / 5) * 5;
   const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  // Shade the hours the lift is open
+  const cw = (W - L - R) / n;
+  let s0 = -1;
+  hourly.time.forEach((t, i) => {
+    const o = isOpen(t);
+    if(o && s0 < 0) s0 = i;
+    if(s0 >= 0 && (!o || i === n - 1)){
+      const e = o ? i : i - 1;
+      el('rect', {x:x(s0) - cw/2, y:T, width:(e - s0 + 1) * cw, height:H - T - B, class:'shade'}, svg);
+      el('text', {x:x(s0) - cw/2 + 4, y:T + 10, class:'shadeLabel'}, svg, 'lift open');
+      s0 = -1;
+    }
+  });
   for(const v of opts.ticks(lo, hi)){
     el('line', {x1:L, x2:W - R, y1:y(v), y2:y(v), class:'grid'}, svg);
     el('text', {x:L - 6, y:y(v) + 4, 'text-anchor':'end'}, svg, v);
@@ -346,11 +394,12 @@ chartObserver.observe($('rainChart'));
 
 async function refresh(){
   $('err').style.display = 'none';
-  const [park, wx] = await Promise.allSettled([loadPark(), loadWeather()]);
-  const msgs = [park, wx].filter(r => r.status === 'rejected').map(r => r.reason.message);
+  const [parkRes, wx] = await Promise.allSettled([loadPark(), loadWeather()]);
+  try { drawCharts(); shadeGusts(); } catch(e) {}
+  const msgs = [parkRes, wx].filter(r => r.status === 'rejected').map(r => r.reason.message);
   if(msgs.length) showError('Could not load: ' + msgs.join('; '));
   const now = new Date().toLocaleTimeString('en-NZ', {hour:'numeric', minute:'2-digit', timeZone:'Pacific/Auckland'});
-  $('updated').textContent = `Updated ${now}` + (park.status === 'fulfilled' ? ` · park checked ${park.value} min ago` : '');
+  $('updated').textContent = `Updated ${now}` + (parkRes.status === 'fulfilled' ? ` · park checked ${parkRes.value} min ago` : '');
 }
 
 refresh();

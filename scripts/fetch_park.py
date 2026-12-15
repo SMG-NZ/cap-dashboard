@@ -61,12 +61,17 @@ def main():
                 "open": text(status.group(1)).lower() == "open",
             })
 
+    # Standard lift hours, e.g. {"weekdays": "10am - 7pm", "weekends": "9am - 5pm"}
+    schedule = {text(h).lower(): text(v) for h, v in re.findall(
+        r'schedule-heading">(.*?)</div>\s*<div class="schedule-time">(.*?)</div>', page, re.S)}
+
     data = {
         "checked": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": URL,
         "day": text(day.group(1)) if day else "",
         "liftHours": text(hours.group(1)) if hours else "",
         "note": text(note.group(1))[:600] if note else "",
+        "schedule": schedule,
         "items": items,
         "fireDanger": fire.group(1) if fire else "",
         "trails": trails,
