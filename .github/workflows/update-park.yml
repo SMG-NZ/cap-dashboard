@@ -5,6 +5,8 @@ on:
     - cron: "*/15 * * * *"   # every 15 minutes (GitHub may run it a few minutes late)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
+concurrency: park-status   # never run two checks at once
+
 permissions:
   contents: write
 
@@ -12,11 +14,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/fetch_park.py
+      - uses: actions/checkout@v7
+      # The runner already has Python 3 installed, so no separate setup step is needed
+      - run: python3 scripts/fetch_park.py
       - name: Save if changed
         run: |
           git config user.name "park-status-bot"
