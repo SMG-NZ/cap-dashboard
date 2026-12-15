@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Adventure Park today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10231d;--panel:#18342b;--ink:#eef4ef;--dim:#a9bdb3;--go:#3ccf7a;--warn:#ffb020;--stop:#ff4d3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+h1,h2,.big{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,46px)}
+h2{font-size:24px;font-weight:600;margin-bottom:10px}
+main{max-width:1240px;margin:auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.dim{color:var(--dim);font-size:15px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+.signal{display:flex;gap:18px;align-items:center}
+.dot{flex:none;width:92px;height:92px;border-radius:50%;background:#444}
+.big{font-size:clamp(44px,6vw,68px)}
+.go{background:var(--go)}.warn{background:var(--warn)}.stop{background:var(--stop)}
+.t-go{color:var(--go)}.t-warn{color:var(--warn)}.t-stop{color:var(--stop)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.item{background:var(--panel);border-radius:14px;padding:12px 14px;border-left:8px solid #555}
+.item.ok{border-color:var(--go)}.item.no{border-color:var(--stop)}
+.item b{display:block;font-size:20px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;position:relative}
+.bar{border-radius:6px 6px 0 0;position:relative}
+.bar span{position:absolute;top:-22px;width:100%;text-align:center;font-size:13px}
+.hrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;color:var(--dim);text-align:center;margin-top:6px}
+.line{position:absolute;left:0;right:0;border-top:2px dashed;font-size:13px;text-align:right}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.wx .big{font-size:40px}
+.trails{columns:3 260px;column-gap:16px}
+.tr{display:flex;gap:10px;align-items:center;padding:6px 0;break-inside:avoid;border-bottom:1px solid #ffffff14}
+.tr i{flex:none;width:14px;height:14px;border-radius:50%}
+.tr .n{flex:none;width:2.2em;color:var(--dim);font-size:14px}
+.tr .g{margin-left:auto;font-size:13px;color:var(--dim);text-align:right}
+.tr.shut{color:var(--stop);font-weight:600}
+.err{background:#5a1d16;border-radius:12px;padding:12px;display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Adventure Park today</h1>
+    <div class="dim" id="updated">Loading…</div>
+  </header>
+  <div class="err" id="err"></div>
+
+  <section class="hero">
+    <div class="card">
+      <h2>Chairlift</h2>
+      <div class="signal"><div class="dot" id="liftDot"></div>
+        <div><div class="big" id="liftStatus">…</div><div id="liftHours" class="dim"></div></div></div>
+    </div>
+    <div class="card">
+      <h2>Wind-hold risk, next 6 hours</h2>
+      <div class="signal"><div class="dot" id="windDot"></div>
+        <div><div class="big" id="windRisk">…</div><div id="windWhy" class="dim"></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="list" id="items"></div>
+  </section>
+
+  <section class="card">
+    <h2>Gusts at the top of the lift, next 12 hours (km/h)</h2>
+    <div class="bars" id="bars"></div>
+    <div class="hrs" id="hrs"></div>
+  </section>
+
+  <section class="wx">
+    <div class="card"><h2>Top of lift now</h2><div class="big" id="topNow">…</div><div class="dim" id="topWind"></div></div>
+    <div class="card"><h2>Base now</h2><div class="big" id="baseNow">…</div><div class="dim" id="baseWind"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>From the park</h2>
+    <div id="note" class="dim"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="trailHead">Trails</h2>
+    <div class="trails" id="trails"></div>
+  </section>
+
+  <p class="dim">Park and trail status from christchurchadventurepark.com, checked about every 15 minutes. Weather is an Open-Meteo forecast for the lift, not a live reading. Wind-hold limits are placeholders until we know the park's real criteria.</p>
+</main>
+
+<script>
+{
+// ===== Settings you can change =====
+// Wind-hold gust limits at the top of the lift (km/h). PLACEHOLDERS: replace with the park's real criteria.
+const GUST_AMBER = 50;   // at or above this: "Possible"
+const GUST_RED = 70;     // at or above this: "Likely"
+// Approximate lift base and top positions (lat, lon, height in metres)
+const BASE = {lat:-43.5925, lon:172.635, elev:80};
+const TOP  = {lat:-43.6075, lon:172.629, elev:500};
+const REFRESH_MINUTES = 5;
+// Park items not shown on the dashboard
+const HIDE = ['zipline check-in', 'workshop', 'guest services and retail'];
+// ===================================
+
+const $ = id => document.getElementById(id);
+const level = g => g >= GUST_RED ? 'stop' : g >= GUST_AMBER ? 'warn' : 'go';
+const compass = d => ['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
+const WX = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm'};
+
+function showError(msg){ const e=$('err'); e.textContent=msg; e.style.display='block'; }
+
+async function loadPark(){
+  const r = await fetch('data/park.json?t=' + Date.now());
+  if(!r.ok) throw new Error('park status file missing');
+  const p = await r.json();
+  const lift = p.items.find(i => i.name.toLowerCase() === 'lift');
+  if(lift){
+    $('liftStatus').textContent = lift.status;
+    $('liftDot').className = 'dot ' + (lift.ok ? 'go' : 'stop');
+  }
+  $('liftHours').textContent = [p.day, p.liftHours].filter(Boolean).join(' · ');
+  $('note').textContent = p.note || '';
+  const list = $('items'); list.textContent = '';
+  const shown = p.items.filter(i => i !== lift && !HIDE.includes(i.name.toLowerCase()));
+  if(p.fireDanger) shown.push({name:'Fire danger', status:p.fireDanger[0].toUpperCase()+p.fireDanger.slice(1), ok:/low|moderate/i.test(p.fireDanger)});
+  for(const i of shown){
+    const d = document.createElement('div');
+    d.className = 'item ' + (i.ok ? 'ok' : 'no');
+    const b = document.createElement('b'); b.textContent = i.status;
+    d.append(b, document.createTextNode(i.name));
+    list.append(d);
+  }
+  const tr = p.trails || [];
+  const shut = tr.filter(t => !t.open);
+  $('trailHead').textContent = tr.length ? `Trails: ${tr.length - shut.length} of ${tr.length} open` : 'Trails';
+  const box = $('trails'); box.textContent = '';
+  for(const t of [...shut, ...tr.filter(t => t.open)]){
+    const d = document.createElement('div'); d.className = 'tr' + (t.open ? '' : ' shut');
+    const dot = document.createElement('i'); dot.className = t.open ? 'go' : 'stop';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = t.number;
+    const nm = document.createElement('span'); nm.textContent = t.name;
+    const g = document.createElement('span'); g.className = 'g'; g.textContent = t.open ? t.grade : t.status;
+    d.append(dot, n, nm, g); box.append(d);
+  }
+  const mins = Math.round((Date.now() - new Date(p.checked)) / 60000);
+  return mins;
+}
+
+async function loadWeather(){
+  const q = new URLSearchParams({
+    latitude:`${BASE.lat},${TOP.lat}`, longitude:`${BASE.lon},${TOP.lon}`, elevation:`${BASE.elev},${TOP.elev}`,
+    current:'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code',
+    hourly:'wind_gusts_10m', forecast_hours:'12', timezone:'Pacific/Auckland'
+  });
+  const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+  if(!r.ok) throw new Error('weather forecast unavailable');
+  const [base, top] = await r.json();
+
+  for(const [k, w] of [['top', top], ['base', base]]){
+    const c = w.current;
+    $(k+'Now').textContent = `${Math.round(c.temperature_2m)}° ${WX[c.weather_code] || ''}`;
+    $(k+'Wind').textContent = `Wind ${Math.round(c.wind_speed_10m)} km/h ${compass(c.wind_direction_10m)}, gusting ${Math.round(c.wind_gusts_10m)}`;
+  }
+
+  const gusts = top.hourly.wind_gusts_10m, times = top.hourly.time;
+  const next6 = Math.max(top.current.wind_gusts_10m, ...gusts.slice(0,6));
+  const lv = level(next6);
+  $('windDot').className = 'dot ' + lv;
+  $('windRisk').textContent = {go:'Low', warn:'Possible', stop:'Likely'}[lv];
+  $('windRisk').className = 'big t-' + lv;
+  $('windWhy').textContent = `Strongest gust forecast ${Math.round(next6)} km/h (hold limit set at ${GUST_RED})`;
+
+  const max = Math.max(GUST_RED * 1.2, ...gusts);
+  const bars = $('bars'); bars.textContent = '';
+  gusts.forEach(g => {
+    const b = document.createElement('div');
+    b.className = 'bar ' + level(g);
+    b.style.height = (g / max * 100) + '%';
+    const s = document.createElement('span'); s.textContent = Math.round(g); b.append(s);
+    bars.append(b);
+  });
+  for(const [v, col, label] of [[GUST_AMBER,'var(--warn)','possible'],[GUST_RED,'var(--stop)','likely hold']]){
+    const l = document.createElement('div'); l.className = 'line';
+    l.style.bottom = (v / max * 100) + '%'; l.style.borderColor = col; l.style.color = col;
+    l.textContent = label; bars.append(l);
+  }
+  $('hrs').textContent = '';
+  times.forEach(t => { const d = document.createElement('div');
+    const h = +t.slice(11,13); d.textContent = (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); $('hrs').append(d); });
+}
+
+async function refresh(){
+  $('err').style.display = 'none';
+  const [park, wx] = await Promise.allSettled([loadPark(), loadWeather()]);
+  const msgs = [park, wx].filter(r => r.status === 'rejected').map(r => r.reason.message);
+  if(msgs.length) showError('Could not load: ' + msgs.join('; '));
+  const now = new Date().toLocaleTimeString('en-NZ', {hour:'numeric', minute:'2-digit', timeZone:'Pacific/Auckland'});
+  $('updated').textContent = `Updated ${now}` + (park.status === 'fulfilled' ? ` · park checked ${park.value} min ago` : '');
+}
+
+refresh();
+setInterval(refresh, REFRESH_MINUTES * 60000);
+}
+</script>
+</body>
+</html>
