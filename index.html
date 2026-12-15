@@ -257,6 +257,8 @@ async function loadPark(){
     d.append(dot, n, nm, g); box.append(d);
   }
   const mins = Math.round((Date.now() - new Date(p.checked)) / 60000);
+  // Warn when the park data is old, so nobody trusts a stale "Open"
+  if(mins > 120) showError(`Park status is out of date: last read ${Math.round(mins / 60)} hours ago. Check christchurchadventurepark.com before you go.`);
   return mins;
 }
 
