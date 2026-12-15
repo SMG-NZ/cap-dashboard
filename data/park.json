@@ -1,9 +1,13 @@
 {
-  "checked": "2026-12-15T07:21:03+00:00",
+  "checked": "2026-12-15T07:34:04+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 15th December",
   "liftHours": "Lift OPEN 10am - 7pm",
   "note": "Lift OPEN 10am - 7pm Mother nature is bringing the heat today with a high of 30°. So slop on that sunscreen, slap on a hat fill up your water bottles and come and get those laps. If you are not into biking, we have our uphill walking trail and The Treehouse cafe to enjoy a cold beverage in after! Weather: A hot, sunny and dry day on the Port Hills, with a moderate nor'west breeze in the morning easing to a light westerly in the afternoon.",
+  "schedule": {
+    "weekdays": "10am - 7pm",
+    "weekends": "9am - 5pm"
+  },
   "items": [
     {
       "name": "Lift",
