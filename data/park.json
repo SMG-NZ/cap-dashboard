@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15T19:12:44+00:00",
+  "checked": "2026-12-15T20:34:44+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 15th December",
   "liftHours": "Lift OPEN 10am - 7pm",
@@ -21,28 +21,28 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Zipline Check-In",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Workshop",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Guest Services And Retail",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     }
   ],
   "fireDanger": "moderate",
