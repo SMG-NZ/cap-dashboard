@@ -44,6 +44,12 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 .hold{display:none;background:repeating-linear-gradient(-45deg,#d71f14 0 28px,#b8170e 28px 56px);color:#fff;border:6px solid #fff;border-radius:18px;padding:18px 20px;text-align:center}
 .hold .big{font-size:clamp(56px,9vw,110px);letter-spacing:.02em}
 .hold div:last-child{font-size:19px;font-weight:600}
+.chart{display:block;width:100%;height:170px;overflow:visible}
+.chart text{fill:var(--dim);font-size:13px}
+.chart .grid{stroke:#ffffff1a}
+.chart .now{stroke:var(--ink);stroke-dasharray:4 4}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px;color:var(--dim)}
+#days .card{background:#ffffff0d}
 .err{background:#5a1d16;border-radius:12px;padding:12px;display:none}
 </style>
 </head>
@@ -84,7 +90,14 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
     <div class="card"><h2>Base now</h2><div class="big" id="baseNow">…</div><div class="dim" id="baseWind"></div></div>
   </section>
 
-  <section class="wx" id="days"></section>
+  <section class="card">
+    <h2>Forecast today and tomorrow</h2>
+    <div class="wx" id="days"></div>
+    <h3>Temperature (°C)</h3>
+    <svg class="chart" id="tempChart" role="img" aria-label="Hourly temperature, today and tomorrow"></svg>
+    <h3>Chance of rain (%)</h3>
+    <svg class="chart" id="rainChart" role="img" aria-label="Hourly chance of rain, today and tomorrow"></svg>
+  </section>
 
   <section class="card">
     <h2>From the park</h2>
@@ -193,6 +206,8 @@ async function loadWeather(){
     c.append(h, b, w, r); days.append(c);
   });
 
+  await loadHourly();
+
   const gusts = top.hourly.wind_gusts_10m, times = top.hourly.time;
   const next6 = Math.max(top.current.wind_gusts_10m, ...gusts.slice(0,6));
   const lv = level(next6);
@@ -219,6 +234,69 @@ async function loadWeather(){
   times.forEach(t => { const d = document.createElement('div');
     const h = +t.slice(11,13); d.textContent = (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); $('hrs').append(d); });
 }
+
+// Hourly temperature and rain for today and tomorrow at the lift base, drawn as two simple SVG charts
+let hourly = null;
+async function loadHourly(){
+  const q = new URLSearchParams({latitude:BASE.lat, longitude:BASE.lon, elevation:BASE.elev,
+    hourly:'temperature_2m,precipitation_probability,precipitation', forecast_days:'2', timezone:'Pacific/Auckland'});
+  const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+  if(!r.ok) throw new Error('hourly forecast unavailable');
+  hourly = (await r.json()).hourly;
+  drawCharts();
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text){
+  const e = document.createElementNS(NS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(text != null) e.textContent = text;
+  parent.append(e); return e;
+}
+function nowIndex(times){
+  const now = new Date().toLocaleString('sv-SE', {timeZone:'Pacific/Auckland'}).slice(0,13).replace(' ','T');
+  return times.findIndex(t => t.slice(0,13) === now);
+}
+function drawChart(svg, values, opts){
+  svg.textContent = '';
+  const W = svg.clientWidth, H = svg.clientHeight, L = 34, R = 6, T = 10, B = 24;
+  const n = values.length, x = i => L + (W - L - R) * (i + 0.5) / n;
+  const lo = opts.min ?? Math.floor(Math.min(...values) / 5) * 5, hi = opts.max ?? Math.ceil(Math.max(...values) / 5) * 5;
+  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  for(const v of opts.ticks(lo, hi)){
+    el('line', {x1:L, x2:W - R, y1:y(v), y2:y(v), class:'grid'}, svg);
+    el('text', {x:L - 6, y:y(v) + 4, 'text-anchor':'end'}, svg, v);
+  }
+  hourly.time.forEach((t, i) => {
+    const h = +t.slice(11,13);
+    if(h % 6 === 0) el('text', {x:x(i), y:H - 6, 'text-anchor':'middle'}, svg,
+      h === 0 ? (i === 0 ? 'Today' : 'Tomorrow') : (h % 12 || 12) + (h < 12 ? 'am' : 'pm'));
+  });
+  if(opts.type === 'bar'){
+    const bw = Math.max(2, (W - L - R) / n - 2);
+    values.forEach((v, i) => {
+      const r = el('rect', {x:x(i) - bw/2, y:y(v), width:bw, height:Math.max(0, y(lo) - y(v)), rx:2, fill:opts.color}, svg);
+      el('title', {}, r, opts.tip(i));
+    });
+  } else {
+    el('path', {d:values.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(''), fill:'none', stroke:opts.color, 'stroke-width':2.5}, svg);
+    values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); el('title', {}, c, opts.tip(i)); });
+  }
+  const ni = nowIndex(hourly.time);
+  if(ni >= 0){ el('line', {x1:x(ni), x2:x(ni), y1:T, y2:H - B, class:'now'}, svg); el('text', {x:x(ni) + 4, y:T + 10}, svg, 'now'); }
+}
+function drawCharts(){
+  if(!hourly) return;
+  const label = i => { const t = hourly.time[i], h = +t.slice(11,13); return (+t.slice(8,10) === +hourly.time[0].slice(8,10) ? 'Today ' : 'Tomorrow ') + ((h % 12 || 12) + (h < 12 ? 'am' : 'pm')); };
+  drawChart($('tempChart'), hourly.temperature_2m, {color:'#ff9f43', type:'line',
+    ticks:(lo, hi) => { const a = []; for(let v = lo; v <= hi; v += 5) a.push(v); return a; },
+    tip:i => `${label(i)}: ${hourly.temperature_2m[i]}°C`});
+  drawChart($('rainChart'), hourly.precipitation_probability, {color:'#5aa9ff', type:'bar', min:0, max:100,
+    ticks:() => [0, 50, 100],
+    tip:i => `${label(i)}: ${hourly.precipitation_probability[i]}% chance, ${hourly.precipitation[i]} mm`});
+}
+const chartObserver = new ResizeObserver(drawCharts);
+chartObserver.observe($('tempChart'));
 
 async function refresh(){
   $('err').style.display = 'none';
