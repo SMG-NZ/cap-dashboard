@@ -40,15 +40,18 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 .item{background:var(--panel);border-radius:12px;padding:7px 10px;border-left:6px solid #555;font-size:13px}
 .item.ok{border-color:var(--go)}.item.no{border-color:var(--stop)}
 .item b{display:block;font-size:16px}
-.bars{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;position:relative;margin-top:18px}
+.bars{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;position:relative;margin-top:40px}
 .bar{border-radius:4px 4px 0 0;position:relative}
 .bar span{position:absolute;top:-18px;width:100%;text-align:center;font-size:12px}
+.dir{position:absolute;top:-38px;width:100%;text-align:center;font-size:10px;font-style:normal;color:var(--dim);white-space:nowrap}
+.dir i{display:inline-block;font-style:normal;font-size:13px;color:var(--ink);margin-right:1px}
 .hrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--dim);text-align:center;margin-top:4px}
 .line{position:absolute;left:0;right:0;border-top:2px dashed;font-size:11px;text-align:right}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pair .big{font-size:24px}
 #days .card{background:#ffffff0d;padding:8px 10px}
 #days h2{font-size:14px;margin-bottom:2px}
+.key{display:inline-block;width:12px;height:10px;border-radius:2px;margin:0 4px 0 6px;vertical-align:middle}.key.kl{height:4px;width:16px}
 .chart{display:block;width:100%;flex:1;min-height:60px;overflow:visible}
 .chart text{fill:var(--dim);font-size:11px}
 .chart .grid{stroke:#ffffff1a}
@@ -120,8 +123,8 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
       <div class="pair" id="days"></div>
       <h3>Temperature (°C)</h3>
       <svg class="chart" id="tempChart" role="img" aria-label="Hourly temperature, today and tomorrow"></svg>
-      <h3>Chance of rain (%)</h3>
-      <svg class="chart" id="rainChart" role="img" aria-label="Hourly chance of rain, today and tomorrow"></svg>
+      <h3>Rain: <span class="key" style="background:#3f8fe8"></span>amount (mm, left) <span class="key kl" style="background:#c9b6ff"></span>chance (%, right)</h3>
+      <svg class="chart" id="rainChart" role="img" aria-label="Hourly rain amount and chance of rain, today and tomorrow"></svg>
     </div>
   </div>
 
@@ -209,7 +212,7 @@ async function loadWeather(){
   const q = new URLSearchParams({
     latitude:`${BASE.lat},${TOP.lat}`, longitude:`${BASE.lon},${TOP.lon}`, elevation:`${BASE.elev},${TOP.elev}`,
     current:'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code',
-    hourly:'wind_gusts_10m', forecast_hours:'12', forecast_days:'2',
+    hourly:'wind_gusts_10m,wind_direction_10m', forecast_hours:'12', forecast_days:'2',
     daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max', timezone:'Pacific/Auckland'
   });
   const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
@@ -247,11 +250,17 @@ async function loadWeather(){
 
   const max = Math.max(GUST_RED * 1.2, ...gusts);
   const bars = $('bars'); bars.textContent = '';
-  gusts.forEach(g => {
+  const dirs = top.hourly.wind_direction_10m;
+  gusts.forEach((g, i) => {
     const b = document.createElement('div');
     b.className = 'bar ' + level(g);
     b.style.height = (g / max * 100) + '%';
     const s = document.createElement('span'); s.textContent = Math.round(g); b.append(s);
+    // Wind direction: arrow points the way the wind is blowing, letters say where it comes from
+    const d = document.createElement('em'); d.className = 'dir';
+    const a = document.createElement('i'); a.textContent = '↑'; a.style.transform = `rotate(${dirs[i] + 180}deg)`;
+    d.append(a, document.createTextNode(compass(dirs[i]))); d.title = `From the ${compass(dirs[i])} (${dirs[i]}°)`;
+    b.append(d);
     bars.append(b);
   });
   for(const [v, col, label] of [[GUST_AMBER,'var(--warn)','possible'],[GUST_RED,'var(--stop)','likely hold']]){
@@ -288,7 +297,7 @@ function nowIndex(times){
 }
 function drawChart(svg, values, opts){
   svg.textContent = '';
-  const W = svg.clientWidth, H = svg.clientHeight, L = 34, R = 6, T = 10, B = 24;
+  const W = svg.clientWidth, H = svg.clientHeight, L = 34, R = opts.overlay ? 36 : 6, T = 10, B = 24;
   const n = values.length, x = i => L + (W - L - R) * (i + 0.5) / n;
   const lo = opts.min ?? Math.floor(Math.min(...values) / 5) * 5, hi = opts.max ?? Math.ceil(Math.max(...values) / 5) * 5;
   const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
@@ -304,13 +313,18 @@ function drawChart(svg, values, opts){
   if(opts.type === 'bar'){
     const bw = Math.max(2, (W - L - R) / n - 2);
     values.forEach((v, i) => {
-      const r = el('rect', {x:x(i) - bw/2, y:y(v), width:bw, height:Math.max(0, y(lo) - y(v)), rx:2, fill:opts.color}, svg);
-      el('title', {}, r, opts.tip(i));
+      el('rect', {x:x(i) - bw/2, y:y(v), width:bw, height:Math.max(0, y(lo) - y(v)), rx:2, fill:opts.color}, svg);
     });
+    if(opts.overlay){
+      const o = opts.overlay, y2 = v => T + (H - T - B) * (1 - (v - o.lo) / (o.hi - o.lo));
+      for(const v of o.ticks) el('text', {x:W - R + 6, y:y2(v) + 4, 'text-anchor':'start'}, svg, v + o.suffix);
+      el('path', {d:o.values.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y2(v)).join(''), fill:'none', stroke:o.color, 'stroke-width':2.5}, svg);
+    }
   } else {
     el('path', {d:values.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(''), fill:'none', stroke:opts.color, 'stroke-width':2.5}, svg);
     values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); el('title', {}, c, opts.tip(i)); });
   }
+  if(opts.type === 'bar') values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); el('title', {}, c, opts.tip(i)); });
   const ni = nowIndex(hourly.time);
   if(ni >= 0){ el('line', {x1:x(ni), x2:x(ni), y1:T, y2:H - B, class:'now'}, svg); el('text', {x:x(ni) + 4, y:T + 10}, svg, 'now'); }
 }
@@ -320,8 +334,10 @@ function drawCharts(){
   drawChart($('tempChart'), hourly.temperature_2m, {color:'#ff9f43', type:'line',
     ticks:(lo, hi) => { const a = []; for(let v = lo; v <= hi; v += 5) a.push(v); return a; },
     tip:i => `${label(i)}: ${hourly.temperature_2m[i]}°C`});
-  drawChart($('rainChart'), hourly.precipitation_probability, {color:'#5aa9ff', type:'bar', min:0, max:100,
-    ticks:() => [0, 50, 100],
+  const mmMax = Math.max(2, Math.ceil(Math.max(...hourly.precipitation)));
+  drawChart($('rainChart'), hourly.precipitation, {color:'#3f8fe8', type:'bar', min:0, max:mmMax,
+    ticks:() => [0, mmMax / 2, mmMax],
+    overlay:{values:hourly.precipitation_probability, color:'#c9b6ff', lo:0, hi:100, ticks:[0, 50, 100], suffix:'%'},
     tip:i => `${label(i)}: ${hourly.precipitation_probability[i]}% chance, ${hourly.precipitation[i]} mm`});
 }
 const chartObserver = new ResizeObserver(drawCharts);
