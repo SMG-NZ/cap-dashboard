@@ -156,6 +156,16 @@ const TOP  = {lat:-43.6075, lon:172.629, elev:500};
 const REFRESH_MINUTES = 5;
 // Park items not shown on the dashboard
 const HIDE = ['zipline check-in', 'workshop', 'guest services and retail'];
+// Lift hours from the park's "Summer Operational Hours, December to March" chart (updated 29/09/26).
+// Hours are 24-hour clock. Used for days the park hasn't posted hours for yet.
+const SUMMER = {
+  months: [12, 1, 2, 3],
+  weekday: [10, 19],          // Mon-Fri 10am-7pm
+  weekend: [9, 17],           // Sat-Sun and public holidays 9am-5pm
+  closed: ['12-25'],          // Christmas Day
+  weekendPeriod: ['12-24', '01-04'],  // 24 Dec to 4 Jan runs to the weekend schedule
+  holidays: ['2027-02-08']    // Waitangi Day (observed); others fall inside the 24 Dec-4 Jan period
+};
 // ===================================
 
 const $ = id => document.getElementById(id);
@@ -179,8 +189,16 @@ function openHours(date){
     if(/closed/i.test(park.liftHours) && !/open/i.test(park.liftHours)) return null;
     const r = parseRange(park.liftHours); if(r) return r;
   }
-  const dow = new Date(date + 'T12:00:00').getDay(), sch = park.schedule || {};
-  return parseRange((dow === 0 || dow === 6) ? sch.weekends : sch.weekdays);
+  const dow = new Date(date + 'T12:00:00').getDay(), md = date.slice(5), month = +date.slice(5,7);
+  const weekend = dow === 0 || dow === 6;
+  if(SUMMER.months.includes(month)){
+    if(SUMMER.closed.includes(md)) return null;
+    const [a, b] = SUMMER.weekendPeriod;
+    const inPeriod = md >= a || md <= b;  // period wraps over New Year
+    return (weekend || inPeriod || SUMMER.holidays.includes(date)) ? SUMMER.weekend : SUMMER.weekday;
+  }
+  const sch = park.schedule || {};
+  return parseRange(weekend ? sch.weekends : sch.weekdays);
 }
 const isOpen = t => { const r = openHours(t.slice(0,10)), h = +t.slice(11,13); return !!r && h >= Math.floor(r[0]) && h < Math.ceil(r[1]); };
 function shadeGusts(){
