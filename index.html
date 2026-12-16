@@ -71,7 +71,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 .hold .big{font-size:56px;font-weight:800}
 .hold div:last-child{font-size:16px;font-weight:600}
 .err{grid-area:hold;background:#5a1d16;border-radius:12px;padding:8px;display:none}
-.report{flex:none;max-height:31%;display:flex;flex-direction:column}
+.report{flex:none;max-height:27%;display:flex;flex-direction:column}
 #note{font-size:13px;line-height:1.35;overflow:hidden;flex:1;margin-bottom:4px}
 .src{font-size:11px;color:var(--dim)}
 /* iPad portrait: two columns on top, trails across the bottom */
@@ -105,13 +105,14 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
         <div><div class="big" id="liftStatus">…</div><div id="liftHours" class="dim"></div></div></div>
     </div>
     <div class="card">
-      <h2>Wind-hold risk, next 6 hours</h2>
+      <h2>Lift wind, next 6 hours</h2>
       <div class="signal"><div class="dot" id="windDot"></div>
         <div><div class="big" id="windRisk">…</div><div id="windWhy" class="dim"></div></div></div>
     </div>
     <div class="list" id="items"></div>
     <div class="card grow">
       <h2>Gusts at top of lift, next 12 h (km/h)</h2>
+      <div class="dim"><span class="key" style="background:var(--go)"></span>normal <span class="key" style="background:var(--warn)"></span>lift slow <span class="key" style="background:var(--stop)"></span>wind hold</div>
       <div class="bars" id="bars"></div>
       <div class="hrs" id="hrs"></div>
     </div>
@@ -139,7 +140,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
     <div class="card report">
       <h2>Park report</h2>
       <div id="note"></div>
-      <div class="src">Park status from christchurchadventurepark.com every 15 min. Weather: Open-Meteo forecast. Wind limits are placeholders.</div>
+      <div class="src">Sources: park website, Open-Meteo forecast, lift wind table.</div>
     </div>
   </div>
 </main>
@@ -147,12 +148,18 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 <script>
 {
 // ===== Settings you can change =====
-// Wind-hold gust limits at the top of the lift (km/h). PLACEHOLDERS: replace with the park's real criteria.
-const GUST_AMBER = 50;   // at or above this: "Possible"
-const GUST_RED = 70;     // at or above this: "Likely"
-// Approximate lift base and top positions (lat, lon, height in metres)
-const BASE = {lat:-43.5925, lon:172.635, elev:80};
-const TOP  = {lat:-43.6075, lon:172.629, elev:500};
+// Chairlift wind operating limits (gusts, km/h), from the lift's "Figure 1" table.
+// Angle is the wind's angle to the cable line: 0 = along the cable, 90 = side-on.
+// slow = top of normal running; hold = above this the lift goes on hold. Between them it runs slow (3.2/3.0 m/s).
+const WIND_TABLE = [
+  {angle: 0,  slow: 75, hold: 80},
+  {angle: 45, slow: 70, hold: 75},
+  {angle: 90, slow: 60, hold: 70}
+];
+const CABLE_BEARING = 174;   // degrees, bottom to top station (from map pins)
+// Lift bottom and top stations (lat, lon, height in metres)
+const BASE = {lat:-43.59353, lon:172.63148, elev:69};
+const TOP  = {lat:-43.60878, lon:172.63374, elev:455};
 const REFRESH_MINUTES = 5;
 // Park items not shown on the dashboard
 const HIDE = ['zipline check-in', 'workshop', 'guest services and retail'];
@@ -169,7 +176,13 @@ const SUMMER = {
 // ===================================
 
 const $ = id => document.getElementById(id);
-const level = g => g >= GUST_RED ? 'stop' : g >= GUST_AMBER ? 'warn' : 'go';
+// Wind's angle to the cable line, 0-90 degrees (a wind from either side or either end counts the same)
+const cableAngle = dir => { let r = ((dir - CABLE_BEARING) % 180 + 180) % 180; return r > 90 ? 180 - r : r; };
+// Use the table column nearest that angle
+const limitsFor = dir => { const a = cableAngle(dir); return WIND_TABLE.reduce((b, c) => Math.abs(c.angle - a) < Math.abs(b.angle - a) ? c : b); };
+// go = normal running, warn = lift slow, stop = wind hold
+const level = (g, dir) => { const L = limitsFor(dir); return g > L.hold ? 'stop' : g > L.slow ? 'warn' : 'go'; };
+const RANK = {go:0, warn:1, stop:2};
 const compass = d => ['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
 const WX = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm'};
 
@@ -296,19 +309,26 @@ async function loadWeather(){
 
   const gusts = top.hourly.wind_gusts_10m, times = top.hourly.time;
   gustTimes = times;
-  const next6 = Math.max(top.current.wind_gusts_10m, ...gusts.slice(0,6));
-  const lv = level(next6);
-  $('windDot').className = 'dot ' + lv;
-  $('windRisk').textContent = {go:'Low', warn:'Possible', stop:'Likely'}[lv];
-  $('windRisk').className = 'big t-' + lv;
-  $('windWhy').textContent = `Strongest gust forecast ${Math.round(next6)} km/h (hold limit set at ${GUST_RED})`;
-
-  const max = Math.max(GUST_RED * 1.2, ...gusts);
-  const bars = $('bars'); bars.textContent = '';
   const dirs = top.hourly.wind_direction_10m;
+  // Worst hour over now + next 6 hours, judged against the lift's table for that hour's wind direction
+  const hrs = [{g:top.current.wind_gusts_10m, d:top.current.wind_direction_10m, t:'now'},
+    ...gusts.slice(0,6).map((g, i) => ({g, d:dirs[i], t:times[i]}))];
+  for(const h of hrs){ h.lv = level(h.g, h.d); h.L = limitsFor(h.d); }
+  const worst = hrs.reduce((w, h) => RANK[h.lv] > RANK[w.lv] || (RANK[h.lv] === RANK[w.lv] && h.g - h.L.slow > w.g - w.L.slow) ? h : w);
+  const lv = worst.lv;
+  $('windDot').className = 'dot ' + lv;
+  $('windRisk').textContent = {go:'Normal', warn:'Lift slow', stop:'Wind hold'}[lv];
+  $('windRisk').className = 'big t-' + lv;
+  const when = worst.t === 'now' ? 'now' : (h => 'at ' + ((h % 12 || 12) + (h < 12 ? 'am' : 'pm')))(+worst.t.slice(11,13));
+  $('windWhy').textContent = `Worst ${when}: gusts ${Math.round(worst.g)} km/h from ${compass(worst.d)}, ${Math.round(cableAngle(worst.d))}° to the cable (slow over ${worst.L.slow}, hold over ${worst.L.hold})`;
+
+  const max = Math.max(95, ...gusts);
+  const bars = $('bars'); bars.textContent = '';
   gusts.forEach((g, i) => {
     const b = document.createElement('div');
-    b.className = 'bar ' + level(g);
+    b.className = 'bar ' + level(g, dirs[i]);
+    const L = limitsFor(dirs[i]);
+    b.title = `${Math.round(g)} km/h from ${compass(dirs[i])}, ${Math.round(cableAngle(dirs[i]))}° to cable: slow over ${L.slow}, hold over ${L.hold}`;
     b.style.height = (g / max * 100) + '%';
     const s = document.createElement('span'); s.textContent = Math.round(g); b.append(s);
     // Wind direction: arrow points the way the wind is blowing, letters say where it comes from
@@ -318,11 +338,6 @@ async function loadWeather(){
     b.append(d);
     bars.append(b);
   });
-  for(const [v, col, label] of [[GUST_AMBER,'var(--warn)','possible'],[GUST_RED,'var(--stop)','likely hold']]){
-    const l = document.createElement('div'); l.className = 'line';
-    l.style.bottom = (v / max * 100) + '%'; l.style.borderColor = col; l.style.color = col;
-    l.textContent = label; bars.append(l);
-  }
   $('hrs').textContent = '';
   times.forEach(t => { const d = document.createElement('div');
     const h = +t.slice(11,13); d.textContent = (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); $('hrs').append(d); });
