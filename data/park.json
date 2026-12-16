@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16T21:21:12+00:00",
+  "checked": "2026-12-16T23:48:28+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Thursday 17th December, 2026",
   "liftHours": "Park is OPEN - 10am - 7pm",
@@ -58,29 +58,29 @@
       "number": "2",
       "name": "Duncans Donuts",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "3",
       "name": "Active Rest",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "4",
       "name": "Non-Compliant",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "5",
       "name": "Green Gums",
       "grade": "Beginner Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "6",
@@ -93,8 +93,8 @@
       "number": "7",
       "name": "Piddly Sticks",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "8",
@@ -135,8 +135,8 @@
       "number": "13",
       "name": "Bako Run",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "14",
@@ -310,8 +310,8 @@
       "number": "41",
       "name": "Throw the Goat/Yoda",
       "grade": "Expert Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "42",
@@ -338,8 +338,8 @@
       "number": "45",
       "name": "Black Jandals",
       "grade": "Expert Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "46",
@@ -352,8 +352,8 @@
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "49",
@@ -380,8 +380,8 @@
       "number": "52",
       "name": "Pump Track",
       "grade": "Intermediate",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     }
   ]
 }
