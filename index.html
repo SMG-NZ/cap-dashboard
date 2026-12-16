@@ -74,6 +74,10 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 .report{flex:none;max-height:27%;display:flex;flex-direction:column}
 #note{font-size:13px;line-height:1.35;overflow:hidden;flex:1;margin-bottom:4px}
 .big .sub{font-size:20px;font-weight:600;white-space:nowrap}
+.chart{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:crosshair}
+.chart .cross{stroke:var(--ink);stroke-width:2}
+.tip{position:fixed;z-index:9;background:#0b1a15;border:1px solid #ffffff30;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px #0008;min-width:150px}
+.tip b{display:block;font-size:15px}
 .src{font-size:11px;color:var(--dim)}
 /* iPad portrait: two columns on top, trails across the bottom */
 @media (orientation:portrait){
@@ -145,6 +149,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
     </div>
   </div>
 </main>
+<div id="tip" class="tip" hidden></div>
 
 <script>
 {
@@ -350,7 +355,7 @@ async function loadWeather(){
 let hourly = null;
 async function loadHourly(){
   const q = new URLSearchParams({latitude:BASE.lat, longitude:BASE.lon, elevation:BASE.elev,
-    hourly:'temperature_2m,precipitation_probability,precipitation', forecast_days:'2', timezone:'Pacific/Auckland'});
+    hourly:'temperature_2m,precipitation_probability,precipitation,weather_code', forecast_days:'2', timezone:'Pacific/Auckland'});
   const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
   if(!r.ok) throw new Error('hourly forecast unavailable');
   hourly = (await r.json()).hourly;
@@ -370,8 +375,9 @@ function nowIndex(times){
 }
 function drawChart(svg, values, opts){
   svg.textContent = '';
-  const W = svg.clientWidth, H = svg.clientHeight, L = 34, R = opts.overlay ? 36 : 6, T = 10, B = 24;
+  const bb = svg.getBoundingClientRect(), W = bb.width, H = bb.height, L = 34, R = opts.overlay ? 36 : 6, T = 10, B = 24;
   const n = values.length, x = i => L + (W - L - R) * (i + 0.5) / n;
+  svg._geo = {L, R, W, H, T, B, n};
   const lo = opts.min ?? Math.floor(Math.min(...values) / 5) * 5, hi = opts.max ?? Math.ceil(Math.max(...values) / 5) * 5;
   const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
   // Shade the hours the lift is open
@@ -408,9 +414,9 @@ function drawChart(svg, values, opts){
     }
   } else {
     el('path', {d:values.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(''), fill:'none', stroke:opts.color, 'stroke-width':2.5}, svg);
-    values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); el('title', {}, c, opts.tip(i)); });
+    values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); });
   }
-  if(opts.type === 'bar') values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); el('title', {}, c, opts.tip(i)); });
+  if(opts.type === 'bar') values.forEach((v, i) => { const c = el('rect', {x:x(i) - (W/n)/2, y:T, width:W/n, height:H - T - B, fill:'transparent'}, svg); });
   const ni = nowIndex(hourly.time);
   if(ni >= 0){ el('line', {x1:x(ni), x2:x(ni), y1:T, y2:H - B, class:'now'}, svg); el('text', {x:x(ni) + 4, y:T + 10}, svg, 'now'); }
 }
@@ -425,7 +431,49 @@ function drawCharts(){
     ticks:() => [0, mmMax / 2, mmMax],
     overlay:{values:hourly.precipitation_probability, color:'#c9b6ff', lo:0, hi:100, ticks:[0, 50, 100], suffix:'%'},
     tip:i => `${label(i)}: ${hourly.precipitation_probability[i]}% chance, ${hourly.precipitation[i]} mm`});
+  if(pressed) showTip(pressed.svg, pressed.ev);
 }
+// Press and hold (or hover with a mouse) on a graph to see that hour's forecast
+function hourLabel(i){ const t = hourly.time[i], h = +t.slice(11,13);
+  return (t.slice(0,10) === hourly.time[0].slice(0,10) ? 'Today ' : 'Tomorrow ') + (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); }
+let pressed = null;   // the graph and point currently being pressed, so a redraw can put the crosshair back
+function showTip(svg, ev){
+  if(!hourly || !svg._geo) return;
+  pressed = {svg, ev:{clientX:ev.clientX, clientY:ev.clientY}};
+  // Redraw first if the graphs have changed size since they were drawn
+  for(const c of [$('tempChart'), $('rainChart')]) if(c._geo && Math.abs(c.getBoundingClientRect().height - c._geo.H) > 2){ drawCharts(); break; }
+  const g = svg._geo, r = svg.getBoundingClientRect();
+  const i = Math.max(0, Math.min(g.n - 1, Math.floor((ev.clientX - r.left - g.L) / ((g.W - g.L - g.R) / g.n))));
+  for(const s of [$('tempChart'), $('rainChart')]){
+    if(!s._geo) continue;
+    const q = s._geo, cx = q.L + (q.W - q.L - q.R) * (i + 0.5) / q.n;
+    s.querySelectorAll('.cross').forEach(c => c.remove());
+    el('line', {class:'cross', x1:cx, x2:cx, y1:q.T, y2:q.H - q.B}, s);
+  }
+  const tip = $('tip'); tip.textContent = '';
+  const head = document.createElement('b'); head.textContent = hourLabel(i);
+  const lines = [
+    `${Math.round(hourly.temperature_2m[i])}°C, ${WX[hourly.weather_code[i]] || 'Unsettled'}`,
+    `Rain: ${hourly.precipitation_probability[i]}% chance, ${hourly.precipitation[i]} mm`,
+    isOpen(hourly.time[i]) ? 'Lift open' : 'Lift closed'
+  ];
+  tip.append(head, ...lines.map(t => { const d = document.createElement('div'); d.textContent = t; return d; }));
+  tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(innerWidth - tw - 6, ev.clientX - tw / 2)) + 'px';
+  tip.style.top = Math.max(6, ev.clientY - th - 24) + 'px';   // above the finger
+}
+function hideTip(){ pressed = null; $('tip').hidden = true; document.querySelectorAll('.chart .cross').forEach(c => c.remove()); }
+for(const id of ['tempChart', 'rainChart']){
+  const svg = $(id);
+  let down = false;
+  svg.addEventListener('pointerdown', e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch(_) {} showTip(svg, e); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if(down || e.pointerType === 'mouse') showTip(svg, e); });
+  for(const t of ['pointerup', 'pointercancel']) svg.addEventListener(t, () => { down = false; hideTip(); });
+  svg.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') hideTip(); });
+  svg.addEventListener('contextmenu', e => e.preventDefault());
+}
+
 const chartObserver = new ResizeObserver(drawCharts);
 chartObserver.observe($('tempChart'));
 chartObserver.observe($('rainChart'));
