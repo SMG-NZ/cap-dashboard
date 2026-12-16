@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16T20:35:25+00:00",
+  "checked": "2026-12-16T21:21:12+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Thursday 17th December, 2026",
   "liftHours": "Park is OPEN - 10am - 7pm",
@@ -11,13 +11,13 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
@@ -261,8 +261,8 @@
       "number": "34",
       "name": "SMC",
       "grade": "Advanced Technical",
-      "status": "Open",
-      "open": true
+      "status": "Closed",
+      "open": false
     },
     {
       "number": "35",
@@ -317,22 +317,22 @@
       "number": "42",
       "name": "Wasabi",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "Closed",
+      "open": false
     },
     {
       "number": "43",
       "name": "Community Transmission",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "Closed",
+      "open": false
     },
     {
       "number": "44",
       "name": "GC",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "Closed",
+      "open": false
     },
     {
       "number": "45",
@@ -380,8 +380,8 @@
       "number": "52",
       "name": "Pump Track",
       "grade": "Intermediate",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     }
   ]
 }
