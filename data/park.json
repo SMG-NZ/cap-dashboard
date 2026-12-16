@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16T06:05:15+00:00",
+  "checked": "2026-12-16T08:04:20+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 16th December, 2026",
   "liftHours": "Park is OPEN - 10am - 7pm",
@@ -31,8 +31,8 @@
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Workshop",
