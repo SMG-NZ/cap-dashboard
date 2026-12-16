@@ -85,6 +85,8 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
     grid-template-areas:"head head" "hold hold" "a b" "c c"}
   .trails{columns:3}
 }
+/* When the wind hold banner shows, tighten things so everything still fits */
+.holding .hold .big{font-size:44px}.holding .tr{padding:0}.holding .trails{font-size:12px;line-height:1.2}.holding .report{max-height:24%}.holding .src{display:none}
 /* Smaller/older iPads in landscape */
 @media (max-height:790px) and (min-width:701px){.src{display:none}.tr{padding:0}.trails{font-size:12px;line-height:1.2}.report{max-height:27%}#note{font-size:12px}}
 /* Phones: just scroll */
@@ -247,7 +249,8 @@ async function loadPark(){
   const onHold = /hold/i.test(liftText)
     || /wind[\s-]*hold/i.test((p.liftHours || '') + ' ' + (p.note || ''));
   $('hold').style.display = onHold ? 'block' : 'none';
-  $('holdWhy').textContent = 'Park says: ' + (liftText && /hold/i.test(liftText) ? 'lift ' + liftText : (p.liftHours || 'chairlift on wind hold'));
+  document.body.classList.toggle('holding', onHold);   // squeeze the layout so the banner fits
+  $('holdWhy').textContent = 'The park says the chairlift is on wind hold';
   $('liftHours').textContent = [p.day, p.liftHours].filter(Boolean).join(' · ');
   // Written report: the park's daily notice, without the lift-hours line repeated at its start
   let note = p.note || '';
