@@ -73,6 +73,7 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
 .err{grid-area:hold;background:#5a1d16;border-radius:12px;padding:8px;display:none}
 .report{flex:none;max-height:27%;display:flex;flex-direction:column}
 #note{font-size:13px;line-height:1.35;overflow:hidden;flex:1;margin-bottom:4px}
+.big .sub{font-size:20px;font-weight:600;white-space:nowrap}
 .src{font-size:11px;color:var(--dim)}
 /* iPad portrait: two columns on top, trails across the bottom */
 @media (orientation:portrait){
@@ -105,14 +106,14 @@ header{grid-area:head;display:flex;justify-content:space-between;align-items:cen
         <div><div class="big" id="liftStatus">…</div><div id="liftHours" class="dim"></div></div></div>
     </div>
     <div class="card">
-      <h2>Lift wind, next 6 hours</h2>
+      <h2>Risk of wind affecting lift (next 6 h)</h2>
       <div class="signal"><div class="dot" id="windDot"></div>
         <div><div class="big" id="windRisk">…</div><div id="windWhy" class="dim"></div></div></div>
     </div>
     <div class="list" id="items"></div>
     <div class="card grow">
       <h2>Gusts at top of lift, next 12 h (km/h)</h2>
-      <div class="dim"><span class="key" style="background:var(--go)"></span>normal <span class="key" style="background:var(--warn)"></span>lift slow <span class="key" style="background:var(--stop)"></span>wind hold</div>
+      <div class="dim"><span class="key" style="background:var(--go)"></span>low <span class="key" style="background:var(--warn)"></span>moderate (lift slow) <span class="key" style="background:var(--stop)"></span>high (wind hold)</div>
       <div class="bars" id="bars"></div>
       <div class="hrs" id="hrs"></div>
     </div>
@@ -317,10 +318,12 @@ async function loadWeather(){
   const worst = hrs.reduce((w, h) => RANK[h.lv] > RANK[w.lv] || (RANK[h.lv] === RANK[w.lv] && h.g - h.L.slow > w.g - w.L.slow) ? h : w);
   const lv = worst.lv;
   $('windDot').className = 'dot ' + lv;
-  $('windRisk').textContent = {go:'Normal', warn:'Lift slow', stop:'Wind hold'}[lv];
+  $('windRisk').textContent = {go:'Low', warn:'Moderate', stop:'High'}[lv];
   $('windRisk').className = 'big t-' + lv;
+  if(lv !== 'go'){ const sub = document.createElement('span'); sub.className = 'sub';
+    sub.textContent = lv === 'warn' ? ' (lift slow)' : ' (wind hold)'; $('windRisk').append(sub); }
   const when = worst.t === 'now' ? 'now' : (h => 'at ' + ((h % 12 || 12) + (h < 12 ? 'am' : 'pm')))(+worst.t.slice(11,13));
-  $('windWhy').textContent = `Worst ${when}: gusts ${Math.round(worst.g)} km/h from ${compass(worst.d)}, ${Math.round(cableAngle(worst.d))}° to the cable (slow over ${worst.L.slow}, hold over ${worst.L.hold})`;
+  $('windWhy').textContent = `Strongest ${when}: gusts ${Math.round(worst.g)} km/h from ${compass(worst.d)}, ${Math.round(cableAngle(worst.d))}° to the cable (slow over ${worst.L.slow}, hold over ${worst.L.hold})`;
 
   const max = Math.max(95, ...gusts);
   const bars = $('bars'); bars.textContent = '';
