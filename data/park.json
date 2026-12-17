@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-17T06:08:57+00:00",
+  "checked": "2026-12-17T07:07:09+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Thursday 17th December, 2026",
   "liftHours": "Park is OPEN - 10am - 7pm",
-  "note": "Park is OPEN - 10am - 7pm After a couple of very warm days, we will have a cooler days today, sitting around 16–18°C in the village. We've had a bit of drizzle overnight and into the morning, so the open sections of the park are likely to be a little slick to start with. Our green/beginner trail will start the day on hold but will hopefully open as we move into the late morning/early afternoon, with the drizzle expected to clear. If you're not a fan of riding in the heat, today is a great opportunity to get some laps in before the temperatures start climbing again tomorrow! Weather: Mostly clo",
+  "note": "Park is OPEN - 10am - 7pm After a couple of very warm days, we will have a cooler days today, sitting around 16–18°C in the village. We've had a bit of drizzle overnight and into the morning, so the open sections of the park are likely to be a little slick to start with. Our green/beginner trail will start the day on hold but will hopefully open as we move into the late morning/early afternoon, with the drizzle expected to clear. If you're not a fan of riding in the heat, today is a great opportunity to get some laps in before the temperatures start climbing again tomorrow! Looking ahead to Fr",
   "schedule": {
     "weekdays": "10am - 7pm",
     "weekends": "9am - 5pm"
@@ -31,8 +31,8 @@
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Workshop",
