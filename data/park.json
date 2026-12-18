@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T21:02:06+00:00",
+  "checked": "2026-12-18T21:43:53+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Saturday 20th December, 2026",
   "liftHours": "Park is OPEN - 8am - 5pm",
@@ -156,8 +156,8 @@
       "number": "16",
       "name": "Rere Pia",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "17",
@@ -345,15 +345,15 @@
       "number": "46",
       "name": "O-Zone",
       "grade": "Advanced",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "49",
