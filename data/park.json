@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T10:14:31+00:00",
+  "checked": "2026-12-18T12:17:21+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Friday 18th December, 2026",
   "liftHours": "Park is OPEN - 10am - 7pm",
@@ -11,8 +11,8 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Trails",
