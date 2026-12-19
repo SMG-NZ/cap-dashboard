@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-19T01:39:07+00:00",
+  "checked": "2026-12-19T03:06:36+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Saturday 20th December, 2026",
   "liftHours": "Park is OPEN - 8am - 5pm",
-  "note": "Park is OPEN - 8am - 5pm Lift operations- 9am - 5pm Weather is looking good for today, we are expecting some light drizzle in the morning which may make our Trails slightly slick - WE HAVE OUR OLD FAVOURITES BACK OPEN! Yeah yeah gnar, and Lord of the possums are our Blue trails and we have Airtearoa which is our black trail. Come to the park and try these out and let us know what you think! Our Airbag Sessions are open for bookings with times of 10am,12:30pm and 2:30pm - Book online and come try our newest addition.",
+  "note": "Park is OPEN - 8am - 5pm Lift operations- 9am - 5pm Weather is looking good for today, we are expecting some light drizzle in the morning which may make our Trails slightly slick - WE HAVE OUR OLD FAVOURITES BACK OPEN! Yeah yeah gnar, and Lord of the possums are our Blue trails and we have Airtearoa which is our black trail. Come to the park and try these out and let us know what you think! Our Airbag Sessions are open for bookings with times of 10am,12:30pm and 2:30pm - Book online and come try our newest addition. Looking ahead at Sunday, lift and trails open from 9am - 5pm: A cool, cloudy d",
   "schedule": {
     "weekdays": "10am - 7pm",
     "weekends": "9am - 5pm"
@@ -21,8 +21,8 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Zipline Check-In",
