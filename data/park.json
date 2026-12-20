@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-20T19:57:17+00:00",
+  "checked": "2026-12-20T20:44:38+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
-  "day": "Sunday 20th December, 2026",
+  "day": "Monday 21st December, 2026",
   "liftHours": "OPEN",
-  "note": "Lift OPEN 9am - 5pm Potential for some light rain this morning - which will do the trails some good. Otherwise shaping up to be a great day for some laps! Weather: Partly cloudy with a few early morning showers, possibly heavy. Showers return in the evening. Southwesterlies, turning northeasterly for a time in the afternoon. Looking ahead to Monday: A showery, cool and mostly calm Monday – the morning is the best bet, with rain building through the afternoon and settling in as light rain by evening.",
+  "note": "Lift OPEN 10am - 5pm A showery, cool and mostly calm Monday – the morning is the best bet, with rain building through the afternoon and settling in as light rain by evening.",
   "schedule": {
     "weekdays": "10am - 7pm",
     "weekends": "9am - 5pm"
@@ -21,28 +21,28 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Zipline Check-In",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Workshop",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Guest Services And Retail",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     }
   ],
   "fireDanger": "moderate",
@@ -51,211 +51,211 @@
       "number": "1",
       "name": "Bridging the Gap",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "2",
       "name": "Duncans Donuts",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "3",
       "name": "Active Rest",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "4",
       "name": "Non-Compliant",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "5",
       "name": "Green Gums",
       "grade": "Beginner Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "6",
       "name": "Snakeobs",
       "grade": "Beginner Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "7",
       "name": "Piddly Sticks",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "8",
       "name": "Summit Connection",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "9",
       "name": "Flying Nun",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "10",
       "name": "Choir Boy",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "11",
       "name": "Locomotion",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "12",
       "name": "Loess Rider",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "13",
       "name": "Bako Run",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "14",
       "name": "Down Low",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "15",
       "name": "Omnishambles",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "16",
       "name": "Rere Pia",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "17",
       "name": "Loose Connections",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "18",
       "name": "Askins",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "19",
       "name": "Toka",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "22",
       "name": "Gung Ho",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "23",
       "name": "Vic Park Connector",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "24",
       "name": "Captain Cook",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "25",
       "name": "Shredzilla",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "26",
       "name": "Pork & Pūhā",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "27",
       "name": "Up & Out",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "28",
       "name": "Choccy Milk",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "29",
       "name": "Double Vision",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "31",
       "name": "Pick 'n' Mix",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "32",
       "name": "Legalized",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "33",
       "name": "Five X",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "34",
@@ -268,49 +268,49 @@
       "number": "35",
       "name": "Rake 'n' Bake",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "36",
       "name": "Phoenix",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "37",
       "name": "3rd Base",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "38",
       "name": "Kama Sutra",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "39",
       "name": "Gizza Go",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "40",
       "name": "Addiction",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "41",
       "name": "Throw the Goat/Yoda",
       "grade": "Expert Technical",
-      "status": "Closed",
+      "status": "Trail Work",
       "open": false
     },
     {
@@ -338,50 +338,50 @@
       "number": "45",
       "name": "Black Jandals",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "46",
       "name": "O-Zone",
       "grade": "Advanced",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "49",
       "name": "Skills Area",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "50",
       "name": "Walking Loop Trail",
       "grade": "Hiking Trail",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "51",
       "name": "Hiking Trail/Climb Trail",
       "grade": "Hiking Trail",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "52",
       "name": "Pump Track",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     }
   ]
 }
