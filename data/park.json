@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T22:56:33+00:00",
+  "checked": "2026-12-20T23:32:01+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Monday 21st December, 2026",
   "liftHours": "OPEN",
@@ -310,8 +310,8 @@
       "number": "41",
       "name": "Throw the Goat/Yoda",
       "grade": "Expert Technical",
-      "status": "Trail Work",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "42",
