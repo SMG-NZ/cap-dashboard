@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T20:44:38+00:00",
+  "checked": "2026-12-20T21:28:41+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Monday 21st December, 2026",
   "liftHours": "OPEN",
@@ -11,13 +11,13 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
