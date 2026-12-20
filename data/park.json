@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T02:29:08+00:00",
+  "checked": "2026-12-20T03:10:55+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Sunday 20th December, 2026",
   "liftHours": "OPEN",
@@ -21,8 +21,8 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Zipline Check-In",
@@ -240,22 +240,22 @@
       "number": "31",
       "name": "Pick 'n' Mix",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "32",
       "name": "Legalized",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "33",
       "name": "Five X",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "34",
@@ -268,15 +268,15 @@
       "number": "35",
       "name": "Rake 'n' Bake",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "36",
       "name": "Phoenix",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "37",
