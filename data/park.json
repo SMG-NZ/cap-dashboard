@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T22:14:11+00:00",
+  "checked": "2026-12-21T23:25:56+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 23rd December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -58,43 +58,43 @@
       "number": "2",
       "name": "Duncans Donuts",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "3",
       "name": "Active Rest",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "4",
       "name": "Non-Compliant",
       "grade": "Beginner",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "5",
       "name": "Green Gums",
       "grade": "Beginner Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "6",
       "name": "Snakeobs",
       "grade": "Beginner Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "7",
       "name": "Piddly Sticks",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "8",
