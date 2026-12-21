@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T20:50:36+00:00",
+  "checked": "2026-12-21T22:14:11+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 23rd December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -11,13 +11,13 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
@@ -135,22 +135,22 @@
       "number": "13",
       "name": "Bako Run",
       "grade": "Intermediate Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "14",
       "name": "Down Low",
       "grade": "Intermediate Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "15",
       "name": "Omnishambles",
       "grade": "Intermediate Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "16",
@@ -163,8 +163,8 @@
       "number": "17",
       "name": "Loose Connections",
       "grade": "Intermediate",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "18",
@@ -240,43 +240,43 @@
       "number": "31",
       "name": "Pick 'n' Mix",
       "grade": "Advanced Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "32",
       "name": "Legalized",
       "grade": "Advanced Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "33",
       "name": "Five X",
       "grade": "Advanced Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "34",
       "name": "SMC",
       "grade": "Advanced Technical",
-      "status": "Open",
-      "open": true
+      "status": "Closed",
+      "open": false
     },
     {
       "number": "35",
       "name": "Rake 'n' Bake",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "36",
       "name": "Phoenix",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "37",
@@ -296,8 +296,8 @@
       "number": "39",
       "name": "Gizza Go",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "40",
@@ -310,8 +310,8 @@
       "number": "41",
       "name": "Throw the Goat/Yoda",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "42",
@@ -338,8 +338,8 @@
       "number": "45",
       "name": "Black Jandals",
       "grade": "Expert Technical",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "46",
@@ -352,8 +352,8 @@
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "Open",
-      "open": true
+      "status": "On Hold",
+      "open": false
     },
     {
       "number": "49",
