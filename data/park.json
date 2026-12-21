@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T23:25:56+00:00",
+  "checked": "2026-12-21T23:59:04+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 23rd December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -142,15 +142,15 @@
       "number": "14",
       "name": "Down Low",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "15",
       "name": "Omnishambles",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "16",
@@ -163,8 +163,8 @@
       "number": "17",
       "name": "Loose Connections",
       "grade": "Intermediate",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "18",
