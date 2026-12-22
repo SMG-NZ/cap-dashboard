@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T00:53:05+00:00",
+  "checked": "2026-12-22T02:42:23+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 23rd December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -135,8 +135,8 @@
       "number": "13",
       "name": "Bako Run",
       "grade": "Intermediate Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "14",
@@ -240,22 +240,22 @@
       "number": "31",
       "name": "Pick 'n' Mix",
       "grade": "Advanced Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "32",
       "name": "Legalized",
       "grade": "Advanced Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "33",
       "name": "Five X",
       "grade": "Advanced Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "34",
@@ -268,15 +268,15 @@
       "number": "35",
       "name": "Rake 'n' Bake",
       "grade": "Expert Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "36",
       "name": "Phoenix",
       "grade": "Expert Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "37",
@@ -296,8 +296,8 @@
       "number": "39",
       "name": "Gizza Go",
       "grade": "Expert Technical",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "40",
@@ -352,8 +352,8 @@
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "49",
