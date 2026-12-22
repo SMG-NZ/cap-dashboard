@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-22T02:42:23+00:00",
+  "checked": "2026-12-22T04:30:11+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 23rd December, 2026",
-  "liftHours": "OPENING HOURS THIS WEEK",
-  "note": "Lift OPEN 9am - 7pm Weather - A cool, cloudy southerly start clears to a calm, sunny afternoon – the afternoon is the pick of the day, with no rain forecast. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Saturday 27th December: 9am - 5pm Sunday 28th December: 9am - 5pm",
+  "liftHours": "OPEN",
+  "note": "Lift OPEN 9am - 7pm Weather - A cool, cloudy southerly start clears to a calm, sunny afternoon – the afternoon is the pick of the day, with no rain forecast. Looking ahead to Wednesday! A clear, dry and warm day on the Port Hills with only light north-easterly breezes. It's a great day to ride!. Bring plenty of sun protection and water. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Saturday 27th December: 9am - 5pm Sunday 28th December: 9am - 5pm",
   "schedule": {
-    "weekdays": "10am - 7pm",
-    "weekends": "9am - 5pm"
+    "24 dec - 4 jan": "Weekend Hours Closed Xmas Day",
+    "5 jan": "Normal hours resume"
   },
   "items": [
     {
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services And Retail",
