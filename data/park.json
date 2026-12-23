@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-23T02:28:25+00:00",
+  "checked": "2026-12-23T04:19:37+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 23rd December, 2026",
   "liftHours": "OPEN",
-  "note": "Lift OPEN 10am - 7pm A clear, dry and warm day on the Port Hills with only light north-easterly breezes. It's a great day to ride!. Bring plenty of sun protection and water. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Saturday 27th December: 9am - 5pm Sunday 28th December: 9am - 5pm",
+  "note": "Lift OPEN 10am - 7pm A clear, dry and warm day on the Port Hills with only light north-easterly breezes. It's a great day to ride!. Bring plenty of sun protection and water. Looking onto Wednesday : A hot, dry and sunny Christmas Eve. MetService is forecasting the city could reach 35–36°C under a strengthening nor'wester, and fire danger is extreme across Canterbury. Come early, bring plenty of water and take it easy in the afternoon heat. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Chri",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours Closed Xmas Day",
     "5 jan": "Normal hours resume"
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services And Retail",
