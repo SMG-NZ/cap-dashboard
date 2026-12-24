@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-24T02:41:31+00:00",
+  "checked": "2026-12-24T05:31:19+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
-  "day": "Thursday 24th December, 2026",
-  "liftHours": "OPEN 9am - 5pm",
-  "note": "Lift OPEN 9am - 5pm A hot, dry and sunny Christmas Eve. MetService is forecasting the city could reach 35–36°C under a strengthening nor'wester, and fire danger is extreme across Canterbury. Come early, bring plenty of water and take it easy in the afternoon heat. We here at CAP wish you a Merry Christmas. Stay safe and enjoy the day!! OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Saturday 27th December: 9am - 5pm Sunday 28th December: 9am - 5pm",
+  "day": "Friday 25th December, 2026",
+  "liftHours": "The park is CLOSED today",
+  "note": "The park is CLOSED today We are closed on Christmas Day, but will be back in full swing on Boxing Day! We wish everyone a very Merry Christmas and hope to see you all back at the park on the 26th! Lift and trail opening hours on Boxing Day (26 December): 9am – 5pm. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Saturday 27th December: 9am - 5pm Sunday 28th December: 9am - 5pm",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours Closed Xmas Day",
     "5 jan": "Normal hours resume"
@@ -21,13 +21,13 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Zipline Check-In",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Treehouse Cafe & Bar",
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services And Retail",
