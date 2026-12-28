@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-28T20:21:27+00:00",
+  "checked": "2026-12-28T21:06:13+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Tuesday 29th December, 2026",
-  "liftHours": "Lift is open from 9am - 5pm",
-  "note": "Lift is open from 9am - 5pm A wet day today, limited trail network and very slick conditions. Keep an eye on our website for park updates. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Sunday 27th December: 9am - 5pm Monday 28th December: 9am - 5pm",
+  "liftHours": "Lift is CLOSED due to weather",
+  "note": "Lift is CLOSED due to weather Unfortunately due to the weather conditions we have had to close. Hopefully tomorrow will be a great day of riding! OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Sunday 27th December: 9am - 5pm Monday 28th December: 9am - 5pm",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -16,8 +16,8 @@
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
