@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-28T03:37:32+00:00",
+  "checked": "2026-12-28T05:51:46+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Monday 28th December, 2026",
-  "liftHours": "Open:",
-  "note": "Lift is Open: 9am - 5pm A great day ahead, with cloud clearing to fine conditions throughout the morning. Perfect weather to get out for some laps and shred the trails! Easterly winds are expected to pick up around midday, with cloud returning later in the evening and possible rain overnight. Make the most of the sunshine and we'll see you out here! OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Sunday 27th December: 9am - 5pm Monday 28th December",
+  "liftHours": "Outlook for Tuesday 29th",
+  "note": "Outlook for Tuesday 29th A mild, grey and damp day on the Port Hills, with light rain through the morning and afternoon, very light winds, and clouds clearing a little by evening. OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Sunday 27th December: 9am - 5pm Monday 28th December: 9am - 5pm",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -21,13 +21,13 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Zipline Check-In",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Treehouse Cafe & Bar",
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services And Retail",
