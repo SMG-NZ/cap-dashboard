@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-29T03:54:15+00:00",
+  "checked": "2026-12-29T05:42:53+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
-  "note": "After yesterday's rain, we're looking forward to a much finer day here at the park. There may be a bit of low cloud around this morning, but otherwise we're expecting plenty of sunshine throughout the day, with some northeasterlies moving across the hill. The rain should have given the trails a bit of a refresh, so a great opportunity to get out for some laps and enjoy the park. See you out there! OPENING HOURS THIS WEEK Monday 21st December: 10am - 7pm Tuesday 22nd December: 10am - 7pm Wednesday 23rd December: 10am - 7pm Christmas Eve: 9am - 5pm Christmas Day - CLOSED Boxing day: 9am -5pm Sun",
+  "note": "After yesterday's rain, we're looking forward to a much finer day here at the park. There may be a bit of low cloud around this morning, but otherwise we're expecting plenty of sunshine throughout the day, with some northeasterlies moving across the hill. The rain should have given the trails a bit of a refresh, so a great opportunity to get out for some laps and enjoy the park. See you out there! OPENING HOURS THIS WEEK 29th Dec - 4th Jan First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Services open 1 hour prior. 5th Jan - normal hours resume.",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -26,8 +26,8 @@
     },
     {
       "name": "Zipline Check-In",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Treehouse Cafe & Bar",
