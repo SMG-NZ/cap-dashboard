@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T21:12:56+00:00",
+  "checked": "2026-12-29T22:25:55+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -58,43 +58,43 @@
       "number": "2",
       "name": "Duncans Donuts",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "3",
       "name": "Active Rest",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "4",
       "name": "Non-Compliant",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "5",
       "name": "Green Gums",
       "grade": "Beginner Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "6",
       "name": "Snakeobs",
       "grade": "Beginner Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "7",
       "name": "Piddly Sticks",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "8",
@@ -135,36 +135,36 @@
       "number": "13",
       "name": "Bako Run",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "14",
       "name": "Down Low",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "15",
       "name": "Omnishambles",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "16",
       "name": "Rere Pia",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "17",
       "name": "Loose Connections",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "18",
@@ -338,8 +338,8 @@
       "number": "45",
       "name": "Black Jandals",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "46",
@@ -352,8 +352,8 @@
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "49",
