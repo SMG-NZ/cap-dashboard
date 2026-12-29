@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T20:26:47+00:00",
+  "checked": "2026-12-29T21:12:56+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -121,8 +121,8 @@
       "number": "11",
       "name": "Locomotion",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "12",
@@ -170,22 +170,22 @@
       "number": "18",
       "name": "Askins",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "19",
       "name": "Toka",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "22",
       "name": "Gung Ho",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "23",
@@ -212,8 +212,8 @@
       "number": "26",
       "name": "Pork & Pūhā",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "27",
@@ -282,8 +282,8 @@
       "number": "37",
       "name": "3rd Base",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "38",
