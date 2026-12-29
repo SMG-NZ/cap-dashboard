@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-29T19:33:21+00:00",
+  "checked": "2026-12-29T20:26:47+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
-  "note": "After yesterday's rain, we're looking forward to a much finer day here at the park. There may be a bit of low cloud around this morning, but otherwise we're expecting plenty of sunshine throughout the day, with some northeasterlies moving across the hill. The rain should have given the trails a bit of a refresh, so a great opportunity to get out for some laps and enjoy the park. See you out there! OPENING HOURS THIS WEEK 29th Dec - 4th Jan First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Services open 1 hour prior. 5th Jan - normal hours resume.",
+  "note": "After yesterday's rain, we're looking forward to a much finer day here at the park. There may be a bit of low cloud around this morning, but otherwise we're expecting plenty of sunshine throughout the day, with some northeasterlies moving across the hill. The rain should have given the trails a bit of a refresh, so a great opportunity to get out for some laps and enjoy the park. See you out there! There will be a delay in opening trails to give them a check following the rain. OPENING HOURS THIS WEEK 29th Dec - 4th Jan First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Ser",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -11,38 +11,38 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Zipline Check-In",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Workshop",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Guest Services And Retail",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     }
   ],
   "fireDanger": "moderate",
@@ -51,8 +51,8 @@
       "number": "1",
       "name": "Bridging the Gap",
       "grade": "Beginner",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "2",
@@ -100,22 +100,22 @@
       "number": "8",
       "name": "Summit Connection",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "9",
       "name": "Flying Nun",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "10",
       "name": "Choir Boy",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "11",
@@ -128,8 +128,8 @@
       "number": "12",
       "name": "Loess Rider",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "13",
@@ -191,22 +191,22 @@
       "number": "23",
       "name": "Vic Park Connector",
       "grade": "Intermediate Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "24",
       "name": "Captain Cook",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "25",
       "name": "Shredzilla",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "26",
@@ -289,8 +289,8 @@
       "number": "38",
       "name": "Kama Sutra",
       "grade": "Expert Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "39",
@@ -345,8 +345,8 @@
       "number": "46",
       "name": "O-Zone",
       "grade": "Advanced",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "47",
@@ -359,29 +359,29 @@
       "number": "49",
       "name": "Skills Area",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "50",
       "name": "Walking Loop Trail",
       "grade": "Hiking Trail",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "51",
       "name": "Hiking Trail/Climb Trail",
       "grade": "Hiking Trail",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "52",
       "name": "Pump Track",
       "grade": "Intermediate",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     }
   ]
 }
