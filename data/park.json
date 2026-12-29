@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T05:42:53+00:00",
+  "checked": "2026-12-29T06:55:53+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -41,8 +41,8 @@
     },
     {
       "name": "Guest Services And Retail",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     }
   ],
   "fireDanger": "moderate",
