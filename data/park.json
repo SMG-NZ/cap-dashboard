@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-30T17:52:06+00:00",
+  "checked": "2026-12-30T19:34:11+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
-  "day": "Wednesday 30th December, 2026",
-  "liftHours": "Looking ahead at Thursday, lift and trails open from 9am - 5pm:",
-  "note": "After yesterday's rain, we're looking forward to a much finer day here at the park. There may be a bit of low cloud around this morning, but otherwise we're expecting plenty of sunshine throughout the day, with some northeasterlies moving across the hill. The rain should have given the trails a bit of a refresh, so a great opportunity to get out for some laps and enjoy the park. See you out there! There will be a delay in opening trails to give them a check following the rain. Looking ahead at Thursday, lift and trails open from 9am - 5pm: A hot, mostly dry New Year's Eve with light nor'wester",
+  "day": "Thursday 31st December, 2026",
+  "liftHours": "OPENING HOURS THIS WEEK",
+  "note": "Last day of the year and its already warm here! At 8am, we'd already climbed past 22 degrees. Bring a water bottle, and wear your sunscreen. Its going to be fine and hot, then cloud increasing late morning, with possibility of brief rain in the afternoon and evening. First chair is 9am, last chair is 5pm*. We just ticked over 300,000 laps - so if you've done one or many of those this year, thank you! OPENING HOURS THIS WEEK 29th December - 4th January : First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Services open 1 hour prior. 5th of January onwards : Normal hours resu",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -21,8 +21,8 @@
     },
     {
       "name": "Uphill Track",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Zipline Check-In",
@@ -31,8 +31,8 @@
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Workshop",
@@ -41,8 +41,8 @@
     },
     {
       "name": "Guest Services And Retail",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     }
   ],
   "fireDanger": "moderate",
