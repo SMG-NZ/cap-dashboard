@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T02:17:28+00:00",
+  "checked": "2026-12-30T04:23:32+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Wednesday 30th December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -219,15 +219,15 @@
       "number": "27",
       "name": "Up & Out",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "28",
       "name": "Choccy Milk",
       "grade": "Advanced Technical",
-      "status": "Closed",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "29",
