@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T20:25:40+00:00",
+  "checked": "2026-12-30T21:09:42+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Thursday 31st December, 2026",
   "liftHours": "OPENING HOURS THIS WEEK",
@@ -11,13 +11,13 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Trails",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Uphill Track",
@@ -40,7 +40,7 @@
       "ok": true
     },
     {
-      "name": "Guest Services And Retail",
+      "name": "Guest Services / Retail",
       "status": "Open",
       "ok": true
     }
@@ -352,8 +352,8 @@
       "number": "47",
       "name": "The Mulchy",
       "grade": "Pro Line",
-      "status": "On Hold",
-      "open": false
+      "status": "Open",
+      "open": true
     },
     {
       "number": "49",
