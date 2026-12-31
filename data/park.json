@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-31T02:29:00+00:00",
+  "checked": "2026-12-31T04:23:44+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Thursday 31st December, 2026",
-  "liftHours": "OPENING HOURS THIS WEEK",
-  "note": "Last day of the year and its already warm here! At 8am, we'd already climbed past 22 degrees. Bring a water bottle, and wear your sunscreen. Its going to be fine and hot, then cloud increasing late morning, with possibility of brief rain in the afternoon and evening. First chair is 9am, last chair is 5pm*. We just ticked over 300,000 laps - so if you've done one or many of those this year, thank you! OPENING HOURS THIS WEEK 29th December - 4th January : First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Services open 1 hour prior. 5th of January onwards : Normal hours resu",
+  "liftHours": "Lift and Trails are OPEN - 9am - 5pm",
+  "note": "Lift and Trails are OPEN - 9am - 5pm Last day of the year and its already warm here! At 8am, we'd already climbed past 22 degrees. Bring a water bottle, and wear your sunscreen. Its going to be fine and hot, then cloud increasing late morning, with possibility of brief rain in the afternoon and evening. We just ticked over 300,000 laps - so if you've done one or many of those this year, thank you! Looking ahead to Friday, 1st of January, the Lift and Trails are scheduled to be open from 9am – 5pm: A much cooler, grey start to 2027 after New Year's Eve's heat. Expect a little drizzle early, a d",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -11,8 +11,8 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Trails",
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services / Retail",
