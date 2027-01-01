@@ -1,9 +1,9 @@
 {
-  "checked": "2027-01-01T02:33:45+00:00",
+  "checked": "2027-01-01T04:40:06+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Friday 1st January 2027",
   "liftHours": "Lift and Trails are OPEN - 9am - 5pm",
-  "note": "Lift and Trails are OPEN - 9am - 5pm HAPPY NEW YEAR!!! First day of the year! kick start your year with some lap! Its going to be a cooler day with some early morning drizzle. Drizzle will clear by the afternoon but the clouds will linger throughout the day. This will bring a mix of damp and dusty conditions. We just ticked over 300,000 laps - so if you've done one or many of those this year, thank you! OPENING HOURS THIS WEEK 29th December - 4th January : First chair at 9am - last chair at 5pm. Village, Treehouse Cafe & Guest Services open 1 hour prior. 5th of January onwards : Normal hours r",
+  "note": "Lift and Trails are OPEN - 9am - 5pm HAPPY NEW YEAR!!! First day of the year! kick start your year with some lap! Its going to be a cooler day with some early morning drizzle. Drizzle will clear by the afternoon but the clouds will linger throughout the day. This will bring a mix of damp and dusty conditions. We just ticked over 300,000 laps - so if you've done one or many of those this year, thank you! 2nd January outlook A cool, damp and fairly calm Saturday on the Port Hills, with light rain on and off all day (wettest in the morning) and temperatures in the low-to-mid teens. OPENING HOURS ",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -11,23 +11,23 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Trails",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Uphill Track",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Zipline Check-In",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Treehouse Cafe & Bar",
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services / Retail",
