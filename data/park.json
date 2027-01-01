@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T04:40:06+00:00",
+  "checked": "2027-01-01T05:38:23+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Friday 1st January 2027",
   "liftHours": "Lift and Trails are OPEN - 9am - 5pm",
@@ -31,8 +31,8 @@
     },
     {
       "name": "Treehouse Cafe & Bar",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Workshop",
