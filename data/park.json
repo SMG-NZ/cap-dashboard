@@ -1,9 +1,9 @@
 {
-  "checked": "2027-01-01T18:31:09+00:00",
+  "checked": "2027-01-01T20:06:32+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Saturday 2nd January 2027",
-  "liftHours": "Delayed Opening Today",
-  "note": "Delayed Opening Today With the rain overnight, there will be a delay to opening things at the park today. Our Cafe and Guest Services will open at 9am. Zipline operating as scheduled with check-in open from 9am. We will have no trails open until at least midday. We will update the trail status at 11am. The chairlift will operate from 11am for zipline and sightseeing customers, The forecast is for the rain to ease early morning with a cool & cloudy day today. The next couple of days are looking mint! OPENING HOURS THIS WEEK 29th December - 4th January : First chair at 9am - last chair at 5pm. V",
+  "liftHours": "Trails are CLOSED for the day, including the uphill walking/biking trail.",
+  "note": "Trails are CLOSED for the day, including the uphill walking/biking trail. Lift is running for Sightseers only from 11am – 4pm. All ZIP Line Tours will go ahead as scheduled. Due to the rain we received overnight and into this morning, we unfortunately had to make the decision to keep our biking trails closed for the day, including the uphill trail. The trails will need a few hours to dry out to minimise trail damage caused by riding on soft, wet surfaces. We are very hopeful that the rain will clear as we head further into this morning, still leaving us with an awesome day for sightseeing and ",
   "schedule": {
     "24 dec - 4 jan": "Weekend Hours",
     "5 jan": "Normal hours resume"
@@ -11,7 +11,7 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Closed",
+      "status": "On Hold",
       "ok": false
     },
     {
@@ -26,8 +26,8 @@
     },
     {
       "name": "Zipline Check-In",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Treehouse Cafe & Bar",
@@ -36,13 +36,13 @@
     },
     {
       "name": "Workshop",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     },
     {
       "name": "Guest Services / Retail",
-      "status": "Closed",
-      "ok": false
+      "status": "Open",
+      "ok": true
     }
   ],
   "fireDanger": "moderate",
