@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T03:14:34+00:00",
+  "checked": "2027-01-02T04:53:45+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Saturday 2nd January 2027",
   "liftHours": "Trails are CLOSED for the day, including the uphill walking/biking trail.",
@@ -26,8 +26,8 @@
     },
     {
       "name": "Zipline Check-In",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Treehouse Cafe & Bar",
@@ -41,8 +41,8 @@
     },
     {
       "name": "Guest Services / Retail",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     }
   ],
   "fireDanger": "moderate",
