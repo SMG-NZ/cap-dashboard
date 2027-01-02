@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T01:43:16+00:00",
+  "checked": "2027-01-02T03:14:34+00:00",
   "source": "https://christchurchadventurepark.com/park-status",
   "day": "Saturday 2nd January 2027",
   "liftHours": "Trails are CLOSED for the day, including the uphill walking/biking trail.",
@@ -11,8 +11,8 @@
   "items": [
     {
       "name": "Lift",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Trails",
@@ -36,8 +36,8 @@
     },
     {
       "name": "Workshop",
-      "status": "Open",
-      "ok": true
+      "status": "Closed",
+      "ok": false
     },
     {
       "name": "Guest Services / Retail",
